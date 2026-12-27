@@ -368,7 +368,7 @@ $('file').onchange = async () => {
 };
 // The picture goes in small pieces, a few at a time: behind a VPN a large one never arrives.
 const PIECE = 9000;
-async function send(typed) {
+async function send(extra) {
   const pic = picture;
   if (!pic.parcel) {
     const data = pic.url.split(',')[1];
@@ -388,7 +388,7 @@ async function send(typed) {
     pic.parcel = id;
   }
   if (step === 'photo') $('photoTitle').textContent = 'دارم عددت رو می‌خونم…';
-  return sure('submit', { name: myName(), parcel: pic.parcel, original: pic.original, ...(typed !== undefined && { typed }) }, 40000, 3)
+  return sure('submit', { name: myName(), parcel: pic.parcel, original: pic.original, ...extra }, 40000, 3)
     .catch((e) => { pic.parcel = ''; throw e; }); // the server may have dropped the pieces: send them again next time
 }
 
@@ -410,7 +410,7 @@ function watch(left = 40) {
     if (m.state === 'pending') return;
     step = '';
     answer({ state: m.state, why: m.why, points: m.points, place: m.place, code: m.code });
-  }, 5000);
+  }, 3000);
 }
 function answer(out) {
   show('done');
@@ -421,6 +421,8 @@ function answer(out) {
   const second = (text, go) => { $('doneSecond').hidden = !text; $('doneSecond').textContent = text || ''; $('doneSecond').onclick = go; };
   const say = (title, big, text) => { headline('doneTitle', ...title); byWord($('doneTitle')); $('doneBig').textContent = big; $('doneText').textContent = text; };
   $('typeForm').hidden = true;
+  $('typeForm').dataset.kind = kind === 'nocode' ? 'hph' : 'typed';
+  Object.assign($('typed'), kind === 'nocode' ? { inputMode: 'text', maxLength: 24, dir: 'ltr', placeholder: 'HPH…', ariaLabel: 'کد HPH' } : { inputMode: 'numeric', maxLength: 12, dir: '', placeholder: 'امتیاز شخصی، مثلاً ۵۰۰۰', ariaLabel: 'امتیاز شخصی' });
   const won = kind === 'approved' ? badgeOf(points) : 0;
   $('doneBadge').hidden = !won;
   if (won) Object.assign($('doneBadge'), { src: `/badge-${won}.webp`, alt: `لوگوی بج ${fa(won)}` });
@@ -441,7 +443,7 @@ function answer(out) {
     buzz([60, 80, 60, 80, 220]);
     keep({ step: 'hill' });
   } else if (kind === 'pending' && out.checking) {
-    say(['رسید', `${me.first} جان!`], 'دارم با نفیس چک می‌کنم…', 'یکی دو دقیقه طول می‌کشه. می‌تونی صبر کنی یا بری و بعداً برگردی.');
+    say(['رسید', `${me.first} جان!`], 'دارم با نفیس چک می‌کنم…', 'چند لحظه صبر کن. می‌تونی صبر کنی یا بری و بعداً برگردی.');
     main('ادامه', () => show('hill'));
     keep({ step: 'hill' });
     watch();
@@ -452,7 +454,7 @@ function answer(out) {
   } else if (kind === 'nocode') {
     say(['کد HPH توی عکست', 'معلوم نیست.'], '', 'از کل صفحه‌ی «نمودار شماتیک» عکس بگیر؛ کد HPH و هر چهار تا عدد باید کامل معلوم باشن.');
     main('یه عکس دیگه', () => show('photo'));
-    second('همین رو یه نفر نگاه کنه', () => { $('typeForm').hidden = false; $('doneSecond').hidden = true; $('typed').focus(); });
+    second('کد HPH رو خودم می‌نویسم', () => { $('typeForm').hidden = false; $('doneSecond').hidden = true; $('typed').focus(); });
   } else if (kind === 'pending') {
     say(['رسید', `${me.first} جان!`], 'یه نفر عکست رو نگاه می‌کنه.', 'تأیید که بشه، اسمت می‌ره توی لیست. لازم نیست دوباره بفرستی.');
     main('ادامه', () => show('hill'));
@@ -476,7 +478,7 @@ $('typeForm').onsubmit = async (e) => {
   button.disabled = true;
   complain('');
   try {
-    const out = await send($('typed').value);
+    const out = await send({ [$('typeForm').dataset.kind]: $('typed').value });
     step = ''; // the same step again, with another answer
     answer(out);
   } catch (err) { complain(why(err)); } finally { button.disabled = false; }
