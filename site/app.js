@@ -686,20 +686,21 @@ $('talkForm').onsubmit = (e) => {
 $('talkMore').onclick = () => { allTalk = true; paintTalk(); };
 
 // the same public link for everybody
+const INVITE = 'منتظر کسی نباش؛ روی این لینک کلیک کن و تو هم وارد «چالش سربالایی» شو:';
 async function share() {
   const url = location.origin + '/';
   const tell = (text) => { for (const p of document.querySelectorAll('.shared')) p.textContent = text; };
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'چالش سربالایی', text: 'تا بالای تپه با همیم. منتظر کسی نباش؛ تو شروع کن.', url });
+      await navigator.share({ title: 'چالش سربالایی', text: INVITE, url });
       return;
     } catch (e) {
       if (e.name === 'AbortError') return; // the member closed the share sheet
     }
   }
   try {
-    await navigator.clipboard.writeText(url);
-    tell('لینک کپی شد. بفرست براش.');
+    await navigator.clipboard.writeText(`${INVITE}\n${url}`);
+    tell('پیام و لینک کپی شد. بفرست براش.');
   } catch {
     tell(url);
   }
@@ -923,7 +924,7 @@ async function drawCard() {
   main.toBlob((blob) => { if (turn === drawn && blob) ready = new File([blob], 'man-anjam-dadam.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', 0.92);
 }
 function startCard() {
-  if (!written) $('caption').value = `من انجام دادم؛ تو هم انجامش بده!\n\nبج ${fa(badgeOf(state.me?.points || state.goal) || 1)} من زده شد. تنها هل ندادم؛ با هم هلش دادیم.\nمنتظر کسی نباش؛ تو شروع کن.\n\nهر کی بج ۱ رو بزنه، یه جلسه‌ی آموزشی ویژه هم جایزه می‌گیره.\n\nروی این لینک بزن، تو هم عضو شو و شروع کن:\n${location.origin}`;
+  if (!written) $('caption').value = `من توی «چالش سربالایی» بج ${fa(badgeOf(state.me?.points || state.goal) || 1)} رو زدم!\n\nحالا نوبت توئه. روی این لینک کلیک کن و تو هم وارد چالش شو:\n${location.origin}\n\nاسمت رو بنویس، کلیپ‌ها رو ببین و شروع کن. هر کی بج ۱ رو بزنه، یه جلسه‌ی آموزشی ویژه هم جایزه می‌گیره.\n\nمنتظر کسی نباش؛ تا بالای تپه با همیم.`;
   $('caption').style.height = 'auto';
   $('caption').style.height = $('caption').scrollHeight + 4 + 'px';
   $('cardNote').textContent = '';
