@@ -621,12 +621,11 @@ function paintBoard(max) {
     rows.push(el('li', { className: `t${t} r${i + 1}${i === mine ? ' me' : ''}` },
       el('b', { className: 'rank', textContent: fa(i + 1) }),
       el('span', { textContent: n.name }),
-      el('span', { className: 'sold' }, el('b', { textContent: fa(n.points) }), el('small', { textContent: 'امتیاز' })),
       logo(n.badge)));
   });
   $('topNames').replaceChildren(...(rows.length ? rows : [el('li', { className: 'none', textContent: 'جای اولین اسم خالیه.' })]));
   $('boardMe').hidden = mine < 0;
-  if (mine >= 0) $('boardMe').textContent = mine ? `تو الان نفر ${fa(mine + 1)} جدولی. ${fa(list[mine - 1].points - list[mine].points + 1)} امتیاز دیگه، یه پله بالاتری!` : 'تو الان نفر اول جدولی!';
+  if (mine >= 0) $('boardMe').textContent = mine ? `تو الان نفر ${fa(mine + 1)} جدولی. با هر خرید می‌تونی بیای بالاتر!` : 'تو الان نفر اول جدولی!';
 }
 function paintHill() {
   const mine = state.me;
