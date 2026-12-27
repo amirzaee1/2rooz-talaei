@@ -801,7 +801,7 @@ async function talk(what) {
     await call('talk', { name: myName(), ...what });
     if (what.text) $('talkText').value = '';
     await refresh();
-    show('wall'); // the new line stands first in the list
+    show('wall');
     $('wallNote').textContent = what.text ? 'رسید. بعد از یه نگاه، بقیه هم می‌بیننش.' : 'نوشته شد.';
   } catch (e) { $('talkNote').textContent = why(e); } finally { for (const b of buttons) b.disabled = false; }
 }
