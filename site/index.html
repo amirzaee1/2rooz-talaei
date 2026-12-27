@@ -10,7 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" href="/foot.webp">
   <link rel="preload" as="font" type="font/woff2" href="/Vazirmatn-Light.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=dc1fc667">
+  <link rel="stylesheet" href="/style.css?v=d28e9118">
 </head>
 <body>
   <!-- the neon line of the prize: on every page, it keeps writing itself -->
@@ -280,7 +280,6 @@
     <section class="step" id="card" data-bg="top" hidden>
       <h1 tabindex="-1">به گروهت بگو <b>انجامش دادی</b></h1>
       <div class="low">
-        <p class="cardLine">با عکس خودت یا بدون عکس؛ یکی رو بزن، بعد ذخیره کن.</p>
         <canvas id="cardView" width="1080" height="1080" role="img" aria-label="عکس آماده برای گروه: من انجام دادم، تو هم انجامش بده"></canvas>
         <input type="file" id="own" accept="image/*" hidden>
         <div class="looks" role="group" aria-label="عکس گروه چه شکلی باشه؟">
@@ -289,14 +288,12 @@
         </div>
         <label class="zoom" id="zoomBox" hidden>اندازه‌ی عکس <input type="range" id="zoom" min="100" max="300" value="100"></label>
         <p class="small" id="ownNote">عکست فقط توی همین گوشی روی کارت می‌شینه و جایی فرستاده نمی‌شه.</p>
-        <button type="button" class="go" id="cardSave">ذخیره توی عکس‌های گوشی</button>
-        <p class="small" id="saveHow" hidden>یه صفحه باز می‌شه؛ «Save Image» (ذخیره‌ی تصویر) رو بزن.</p>
-        <p class="shared" id="cardNote" role="status"></p>
-        <button type="button" class="link" id="cardHelp">ذخیره نشد؟</button>
-        <p class="ask" id="capAsk">حالا این متن رو کپی کن و کنار عکس توی گروه بذار:</p>
+        <p class="ask" id="capAsk">کپشن آماده؛ همین رو کنار عکس بذار:</p>
         <textarea id="caption" rows="9" aria-labelledby="capAsk"></textarea>
-        <button type="button" class="second" id="capCopy">کپی متن</button>
-        <button type="button" class="link" id="cardSend">عکس و متن رو مستقیم بفرست</button>
+        <button type="button" class="second" id="capCopy">کپی کپشن</button>
+        <button type="button" class="go" id="cardSend">بفرست توی گروه</button>
+        <p class="shared" id="cardNote" role="status"></p>
+        <button type="button" class="second" id="cardSave">ذخیره توی عکس‌های گوشی</button>
         <button type="button" class="link" id="cardNext">ادامه</button>
       </div>
     </section>
@@ -350,6 +347,6 @@
   <nav id="pager" aria-label="صفحه‌ی قبل و بعد" hidden><button type="button" id="prevPage">صفحه‌ی قبل</button><button type="button" id="nextPage">صفحه‌ی بعد</button></nav>
   <noscript><p class="end">برای دیدن این صفحه، جاوااسکریپت مرورگرت رو روشن کن.</p></noscript>
   <script src="/hill.js?v=321a9403"></script>
-  <script src="/app.js?v=0b268551"></script>
+  <script src="/app.js?v=a32a2713"></script>
 </body>
 </html>

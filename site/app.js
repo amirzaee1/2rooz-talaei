@@ -958,7 +958,7 @@ async function drawCard() {
   $('ownText').textContent = !own ? 'انتخاب عکس' : withOwn ? 'عوض کردن' : 'آماده‌ست';
   $('zoomBox').hidden = !withOwn;
   main.classList.toggle('move', withOwn);
-  $('ownNote').textContent = withOwn ? 'با انگشت روی عکست بکش تا جاش درست بشه.' : 'عکست جایی فرستاده نمی‌شه.';
+  $('ownNote').textContent = withOwn ? 'با انگشت روی عکست بکش تا جاش درست بشه.' : 'عکست فقط توی همین گوشی روی کارت می‌شینه و جایی فرستاده نمی‌شه.';
   ready = new Promise((done) => main.toBlob((blob) => done(blob && new File([blob], 'man-anjam-dadam.jpg', { type: 'image/jpeg' })), 'image/jpeg', 0.92));
 }
 function startCard() {
@@ -966,7 +966,6 @@ function startCard() {
   $('caption').style.height = 'auto';
   $('caption').style.height = $('caption').scrollHeight + 4 + 'px';
   $('cardNote').textContent = '';
-  $('saveHow').hidden = !IPHONE;
   drawCard().catch(() => { $('cardNote').textContent = 'عکس ساخته نشد. صفحه رو یه بار تازه کن.'; });
 }
 $('caption').oninput = () => { written = true; };
@@ -1022,15 +1021,15 @@ function download(file) {
 }
 $('holdClose').onclick = () => $('saveBox').close();
 $('saveBox').onclick = (e) => { if (e.target === $('saveBox')) $('saveBox').close(); };
-$('cardHelp').onclick = holdPicture;
 $('cardSave').onclick = async () => {
   const file = await ready;
   if (!file) return;
   $('cardNote').textContent = '';
   if (IPHONE) {
     if (!navigator.canShare?.({ files: [file] })) return holdPicture();
+    $('cardNote').textContent = 'توی صفحه‌ای که باز شد «Save Image» رو بزن.';
     // the picture alone: with words beside it the sheet may leave «Save Image» out
-    try { await navigator.share({ files: [file] }); $('cardNote').textContent = 'اگه «Save Image» رو زدی، عکس توی Photos گوشیته.'; } catch (e) { if (e.name !== 'AbortError') holdPicture(); }
+    try { await navigator.share({ files: [file] }); $('cardNote').textContent = 'اگه «Save Image» رو زدی، عکس توی Photos گوشیته.'; } catch (e) { if (e.name === 'AbortError') $('cardNote').textContent = ''; else holdPicture(); }
     return;
   }
   if (INSIDE_APP) return holdPicture();
@@ -1047,7 +1046,7 @@ $('cardSend').onclick = async () => {
   const text = $('caption').value;
   copy(text); // many messengers take only the picture, so the words also wait on the clipboard
   if (navigator.canShare?.({ files: [file] })) {
-    try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [file], text }); $('cardNote').textContent = 'اگه کپشن کنار عکس نیومد، توی گروه بچسبونش؛ کپی شده.'; return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   $('cardSave').click();
 };
