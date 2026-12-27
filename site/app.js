@@ -999,11 +999,15 @@ setInterval(() => { if (!document.hidden && ['hill', 'film', 'name', 'wall', 'he
 setInterval(() => { if (!document.hidden && !['push', 'photo', 'done'].includes(step)) live(); }, 8000);
 
 paintLine();
+show('name');
 (async () => {
   await refresh();
+  // a slow answer must not pull back somebody who has already typed or moved on
+  if (step !== 'name' || (document.activeElement === $('first') && $('first').value)) return;
   if (state.me && !me.first) keep({ first: state.me.first });
   let from; // came back from the invoice: the same page as before
   try { from = sessionStorage.getItem('from'); sessionStorage.removeItem('from'); } catch { /* starts normally */ }
   if (me.first && ['film', 'ask', 'help', 'hill'].includes(from)) return show(from);
-  show(state.me && me.first ? 'hill' : me.first && me.step === 'wait' ? 'ask' : 'name');
+  const to = state.me && me.first ? 'hill' : me.first && me.step === 'wait' ? 'ask' : 'name';
+  if (to !== 'name') show(to);
 })();
