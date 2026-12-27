@@ -689,7 +689,7 @@ $('talkForm').onsubmit = (e) => {
 $('talkMore').onclick = () => { allTalk = true; paintTalk(); };
 
 // the same public link for everybody
-const INVITE = 'منتظر کسی نباش؛ روی این لینک کلیک کن و تو هم وارد «چالش سربالایی» شو:';
+const INVITE = '🚗 منتظر کسی نباش!\n👇 روی این لینک کلیک کن و تو هم وارد «چالش سربالایی» شو:';
 async function share() {
   const url = location.origin + '/';
   const tell = (text) => { for (const p of document.querySelectorAll('.shared')) p.textContent = text; };
@@ -857,19 +857,23 @@ let withOwn = false;
 let written = false; // the member has changed the caption
 let ready = null; // the finished file; made in advance, because a phone opens its share sheet only right after a touch
 let drawn = 0;
-const CIRCLE = { x: 540, y: 262, r: 148 };
+const CIRCLE = { x: 868, y: 226, r: 120 };
 // kind: 'plain' (the logo of the badge), 'own' (the member's picture) or 'empty' (where the picture would go)
 function paintCard(canvas, kind, back, badge) {
   const g = canvas.getContext('2d');
   const W = 1080;
-  const H = 1440;
+  const H = 1080; // square, for the groups
   g.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
   g.imageSmoothingQuality = 'high';
-  g.drawImage(back, 0, -230, W, back.naturalHeight * W / back.naturalWidth);
-  const ground = g.createLinearGradient(0, 1050, 0, H);
-  ground.addColorStop(0, 'rgba(16,31,39,0)'); ground.addColorStop(0.42, 'rgba(16,31,39,.8)'); ground.addColorStop(1, '#101f27');
+  g.drawImage(back, 0, -424, W, back.naturalHeight * W / back.naturalWidth);
+  const ground = g.createLinearGradient(0, 820, 0, H);
+  ground.addColorStop(0, 'rgba(16,31,39,0)'); ground.addColorStop(0.5, 'rgba(16,31,39,.85)'); ground.addColorStop(1, '#101f27');
   g.fillStyle = ground;
-  g.fillRect(0, 1050, W, H - 1050);
+  g.fillRect(0, 820, W, H - 820);
+  const sky = g.createLinearGradient(0, 0, 0, 130); // quiet behind the first line
+  sky.addColorStop(0, 'rgba(231,240,236,.95)'); sky.addColorStop(0.65, 'rgba(231,240,236,.9)'); sky.addColorStop(1, 'rgba(231,240,236,0)');
+  g.fillStyle = sky;
+  g.fillRect(0, 0, W, 130);
   g.direction = 'rtl';
   g.textBaseline = 'alphabetic';
   const say = (text, x, y, weight, size, color, align = 'center', max = 940) => {
@@ -877,17 +881,17 @@ function paintCard(canvas, kind, back, badge) {
     do g.font = `${weight} ${size}px Vazir, Tahoma, sans-serif`; while (g.measureText(text).width > max && (size -= 2) > 20);
     g.fillText(text, x, y);
   };
-  say('چالش سربالایی', W - 56, 78, 700, 34, '#101f27', 'right');
-  say('تا بالای تپه با همیم', 56, 78, 400, 32, '#101f27', 'left');
+  say('چالش سربالایی', W - 56, 66, 700, 32, '#101f27', 'right');
+  say('تا بالای تپه با همیم', 56, 66, 400, 30, '#101f27', 'left');
   const { x, y, r } = CIRCLE;
   const level = fa(badgeOf(state.me?.points || state.goal) || 1);
   if (kind === 'plain') {
     g.save(); g.shadowColor = 'rgba(16,31,39,.35)'; g.shadowBlur = 40 * canvas.width / W; g.shadowOffsetY = 12 * canvas.width / W;
-    g.drawImage(badge, x - 155, y - 165, 310, 310);
+    g.drawImage(badge, x - 134, y - 134, 268, 268);
     g.restore();
   } else {
     g.save();
-    g.beginPath(); g.arc(x, y, r + 12, 0, 7); g.fillStyle = '#f2f6f7'; g.shadowColor = 'rgba(16,31,39,.35)'; g.shadowBlur = 40 * canvas.width / W; g.shadowOffsetY = 12 * canvas.width / W; g.fill();
+    g.beginPath(); g.arc(x, y, r + 10, 0, 7); g.fillStyle = '#f2f6f7'; g.shadowColor = 'rgba(16,31,39,.35)'; g.shadowBlur = 40 * canvas.width / W; g.shadowOffsetY = 12 * canvas.width / W; g.fill();
     g.restore();
     g.save();
     g.beginPath(); g.arc(x, y, r, 0, 7); g.clip();
@@ -899,16 +903,15 @@ function paintCard(canvas, kind, back, badge) {
       g.drawImage(own.img, x - w / 2 + own.x, y - h / 2 + own.y, w, h);
     } else { // a drawn head and shoulders
       g.fillStyle = '#548576'; g.fillRect(x - r, y - r, 2 * r, 2 * r);
-      g.fillStyle = '#d5ece1'; g.beginPath(); g.arc(x, y - 34, 56, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 142, 108, 104, 0, 0, 7); g.fill();
+      g.fillStyle = '#d5ece1'; g.beginPath(); g.arc(x, y - 28, 45, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + 115, 88, 84, 0, 0, 7); g.fill();
     }
     g.restore();
-    g.drawImage(badge, x + 62, y + 34, 136, 136);
+    g.drawImage(badge, x - 162, y + 26, 116, 116);
   }
-  const low = kind === 'plain' ? 440 : 470;
-  say(`بج ${level}`, W / 2, low, 700, 40, '#2f5f52');
-  say(myName(), W / 2, low + 66, 700, 56, '#101f27');
-  say('من انجام دادم؛', W / 2, 1268, 300, 62, '#f2f6f7');
-  say('تو هم انجامش بده!', W / 2, 1378, 700, 94, '#b4e3ce');
+  say(`بج ${level}`, 690, 200, 700, 44, '#2f5f52', 'right', 620);
+  say(myName(), 690, 278, 700, 64, '#101f27', 'right', 630);
+  say('من انجام دادم؛', W - 56, 1022, 300, 58, '#f2f6f7', 'right', 420);
+  say('تو هم انجامش بده!', 56, 1022, 700, 66, '#b4e3ce', 'left', 560);
 }
 async function drawCard() {
   const turn = ++drawn;
@@ -927,7 +930,7 @@ async function drawCard() {
   main.toBlob((blob) => { if (turn === drawn && blob) ready = new File([blob], 'man-anjam-dadam.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', 0.92);
 }
 function startCard() {
-  if (!written) $('caption').value = `من توی «چالش سربالایی» بج ${fa(badgeOf(state.me?.points || state.goal) || 1)} رو زدم!\n\nحالا نوبت توئه. روی این لینک کلیک کن و تو هم وارد چالش شو:\n${location.origin}\n\nاسمت رو بنویس، کلیپ‌ها رو ببین و شروع کن. هر کی بج ۱ رو بزنه، یه جلسه‌ی آموزشی ویژه هم جایزه می‌گیره.\n\nمنتظر کسی نباش؛ تا بالای تپه با همیم.`;
+  if (!written) $('caption').value = `🎉🏆 من توی «چالش سربالایی» بج ${fa(badgeOf(state.me?.points || state.goal) || 1)} رو زدم!\n\n🚗 حالا نوبت توئه!\n👇 روی این لینک کلیک کن و تو هم وارد چالش شو:\n${location.origin}\n\n✍️ اسمت رو بنویس\n🎬 کلیپ‌ها رو ببین\n💪 شروع کن\n\n🎁 هر کی بج ۱ رو بزنه، یه جلسه‌ی آموزشی ویژه هم جایزه می‌گیره.\n\n⛰️🤝 منتظر کسی نباش؛ تا بالای تپه با همیم!`;
   $('caption').style.height = 'auto';
   $('caption').style.height = $('caption').scrollHeight + 4 + 'px';
   $('cardNote').textContent = '';
