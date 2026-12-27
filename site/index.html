@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101f27">
+  <meta name="robots" content="noindex">
+  <title>چالش سربالایی</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="/foot.webp">
+  <link rel="preload" as="font" type="font/woff2" href="/Vazirmatn-Light.woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- the neon line of the prize: on every page, it keeps writing itself -->
+  <button type="button" id="prizeLine" data-go="prize"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14v3H3zM4.5 11v6.5h11V11M10 8v9.5M10 8C7 8 5.2 6.6 5.8 4.6 6.4 2.700 9.400 3.200 10 8c.6-4.800 3.600-5.300 4.200-3.400C14.800 6.600 13 8 10 8z"/></svg><span><b id="line1"></b><b id="line2" aria-hidden="true"></b><i aria-hidden="true"></i></span></button>
+  <p id="news" role="status"></p>
+  <div id="bg" aria-hidden="true"><i></i><i></i></div>
+  <p class="brand"><b>چالش سربالایی</b> <span>تا بالای تپه با همیم</span></p>
+  <svg class="trip" id="trip" viewBox="0 0 342 20" aria-hidden="true"><path pathLength="1" d="M338 16C230 16 170 4 4 4"/><path pathLength="1" d="M338 16C230 16 170 4 4 4"/><path pathLength="1" d="M338 16C230 16 170 4 4 4"/></svg>
+
+  <main>
+    <section class="step" id="name" data-bg="foot">
+      <header>
+        <h1 tabindex="-1">سلام!<br><b>اسمت چیه؟</b></h1>
+        <p class="live" id="countLine"></p>
+      </header>
+      <form class="low">
+        <label class="ask" for="first">اسم و فامیل ثبت‌شده توی نفیس رو وارد کنید</label>
+        <input id="first" placeholder="اسم و فامیل" autocomplete="name" enterkeyhint="go" maxlength="60">
+        <p class="error" role="alert"></p>
+        <button class="go">بریم</button>
+        <div class="dock">
+          <button type="button" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
+          <button type="button" data-go="hill">پنجاه نفر برتر<i class="days"></i></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- the main page: before and after, two films, four keys -->
+    <section class="step" id="film" hidden>
+      <div class="ba" id="ba">
+        <img src="/before.webp" alt="قبل: یه نفر تنها کنار ماشین خاموش، پای تپه" draggable="false">
+        <img src="/after.webp" alt="بعد: همه با هم بالای تپه، کنار همون ماشین" class="after" draggable="false">
+        <span class="tag b">قبل</span><span class="tag a">بعد</span>
+        <i class="cut"></i>
+        <input type="range" id="baRange" min="0" max="100" value="0" aria-label="خط بین قبل و بعد">
+      </div>
+      <h1 tabindex="-1">خوش اومدی، <b class="me"></b></h1>
+      <div class="low">
+        <p>اول کلیپ ۱ رو ببین، بعد کلیپ ۲.</p>
+        <div class="films" id="films"></div>
+        <button type="button" class="go" data-go="ask">می‌خوام انجامش بدم</button>
+        <div class="keys">
+          <button type="button" data-go="wall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></svg><span><b>تجربه‌ی اعضا</b><small>ببین بقیه چی گفتن</small></span><i class="talkN"></i></button>
+          <button type="button" data-go="tell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM14 7l3 3"/></svg><span><b>نوشتن تجربه‌ی من</b><small>تو هم بگو چجوری انجامش دادی</small></span></button>
+          <button type="button" data-go="bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 11.500h6M9 15h3"/></svg><span><b>فاکتور احتمالی</b><small>ببین چقدر احتمال فروش داری</small></span></button>
+        </div>
+        <button type="button" class="link" data-go="push">هل دادن ماشین رو امتحان کن</button>
+      </div>
+    </section>
+
+    <section class="step" id="push" hidden>
+      <canvas id="road" aria-hidden="true"></canvas>
+      <p class="say" id="pushSay" aria-live="polite"></p>
+      <div class="low center">
+        <button type="button" class="hold" id="hold">هل بده</button>
+        <button type="button" class="go" data-go="ask" id="pushNext" hidden>حالا نوبت خودمه</button>
+      </div>
+    </section>
+
+    <section class="step" id="ask" data-bg="hands" hidden>
+      <h1 tabindex="-1" id="askTitle"></h1>
+      <div class="low">
+        <p class="goal"><b>۵٬۰۰۰</b> امتیاز، یعنی بج ۱</p>
+        <p>اول ماه که بزنیش، بقیه‌ی ماه سرازیریه.</p>
+        <p class="big">زدی؟</p>
+        <button type="button" class="go" id="yes">آره، زدم!</button>
+        <button type="button" class="second" data-go="stuck">هنوز نه</button>
+        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+      </div>
+    </section>
+
+    <section class="step" id="stuck" data-bg="alone" hidden>
+      <h1 tabindex="-1">عیبی نداره.<br><b>کجا گیر کردی؟</b></h1>
+      <div class="low options" id="stuckList"></div>
+    </section>
+
+    <section class="step" id="help" data-bg="hands" hidden>
+      <h1 tabindex="-1" id="helpTitle"></h1>
+      <div class="low">
+        <p class="card" id="helpCount" hidden></p>
+        <div id="helpTips"></div>
+        <div class="card" id="helpSources" hidden></div>
+        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+        <button type="button" class="second" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
+        <button type="button" class="go" data-go="wait">برم انجامش بدم</button>
+        <button type="button" class="link" data-go="stuck">یه گیر دیگه دارم</button>
+      </div>
+    </section>
+
+    <section class="step" id="wait" data-bg="foot" hidden>
+      <h1 tabindex="-1">برو <b class="me"></b>،<br>منتظرتم.</h1>
+      <div class="low">
+        <p>هر وقت زدی، همین صفحه رو باز کن؛ از همین‌جا ادامه می‌دیم.</p>
+        <p class="big">منتظر کسی نباش؛ تو شروع کن.</p>
+        <button type="button" class="go" data-go="ask">زدمش!</button>
+        <button type="button" class="second share">یکی رو با خودت بیار</button>
+        <p class="shared" role="status"></p>
+      </div>
+    </section>
+
+    <section class="step" id="photo" data-bg="hands" hidden>
+      <h1 tabindex="-1" id="photoTitle"><b>عکس از امتیازت</b> رو این‌جا بفرست تا تأیید بشی</h1>
+      <div class="low">
+        <div id="how">
+          <ol class="how">
+            <li>توی پنل خودت برو به «نمودار شماتیک».</li>
+            <li>از صفحه عکس بگیر و با همین فرم بفرست:</li>
+          </ol>
+          <div class="sample" role="img" aria-label="نمونه‌ی صفحه‌ی نمودار شماتیک که زیرش امتیاز شخصی ۵٬۰۰۰ است">
+            <div class="sampleTop"><i class="menu"></i><b>نمودار شماتیک</b></div>
+            <div class="sampleCard"><i></i><i></i></div>
+            <dl>
+              <div><dt>تعداد زیرمجموعه‌ها</dt><dd class="blank"></dd></div>
+              <div class="hot"><dt>امتیاز شخصی</dt><dd>۵٬۰۰۰</dd></div>
+              <div><dt>امتیاز تیم</dt><dd class="blank"></dd></div>
+              <div><dt>کل</dt><dd class="blank"></dd></div>
+            </dl>
+          </div>
+          <p class="small">این چهار تا عدد باید توی عکس معلوم باشن. من «امتیاز شخصی» رو می‌خونم.</p>
+        </div>
+        <div class="scan" id="scan" hidden><img id="preview" alt="عکسی که فرستادی"><i></i></div>
+        <p class="error" role="alert"></p>
+        <label class="pick" id="pickLabel"><input type="file" id="file" accept="image/*"><span>انتخاب عکس</span></label>
+        <p class="small" id="privacy">عکست فقط می‌ره دست هسته‌ی لیدرشیپ. روی سایت فقط اسمت و بجت دیده می‌شه.</p>
+      </div>
+    </section>
+
+    <section class="step" id="done" data-bg="top" hidden>
+      <h1 tabindex="-1" id="doneTitle"></h1>
+      <div class="low">
+        <div class="score"><p class="points" id="points" hidden></p><img id="doneBadge" width="112" height="112" alt="" hidden></div>
+        <div class="bar" id="bar" hidden><i></i></div>
+        <p class="big" id="doneBig"></p>
+        <p id="doneText"></p>
+        <div class="giftSlot"></div>
+        <form id="typeForm" hidden>
+          <input id="typed" inputmode="numeric" aria-label="امتیاز شخصی" placeholder="امتیاز شخصی، مثلاً ۵۰۰۰" maxlength="12" autocomplete="off">
+          <button class="go">بفرست</button>
+        </form>
+        <p class="error" role="alert"></p>
+        <button type="button" class="go" id="doneMain"></button>
+        <button type="button" class="second" id="doneSecond" hidden></button>
+        <div class="badgeSlot"></div>
+        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+      </div>
+    </section>
+
+    <section class="step" id="from" data-bg="top" hidden>
+      <header>
+        <h1 tabindex="-1">امتیازت بیشتر <b>از کجا جور شد؟</b></h1>
+        <p>جوابت به بقیه نشون می‌ده از کجا شروع کنن.</p>
+      </header>
+      <div class="low">
+        <div class="options" id="fromList"></div>
+      </div>
+    </section>
+
+    <section class="step" id="passed" data-bg="top" hidden>
+      <h1 tabindex="-1" id="passedTitle"></h1>
+      <div class="low">
+        <div class="options" id="passedList"></div>
+        <form id="tipForm" hidden>
+          <p class="big" id="tipFor"></p>
+          <p>یکی همین الان همین‌جا گیر کرده. تو چطوری ازش گذشتی؟</p>
+          <textarea id="tip" rows="3" maxlength="120" aria-label="جمله‌ی تو" placeholder="من اول به خواهرم زنگ زدم…"></textarea>
+          <p class="error" role="alert"></p>
+          <button class="go">بفرست براش</button>
+        </form>
+        <button type="button" class="link" data-go="hill">بریم سراغ تپه</button>
+      </div>
+    </section>
+
+    <section class="step" id="wall" data-bg="foot" hidden>
+      <h1 tabindex="-1">تجربه‌ی <b>اعضا</b></h1>
+      <div class="low">
+        <p class="note" id="wallNote" role="status"></p>
+        <p id="wallEmpty" hidden>هنوز کسی چیزی ننوشته. اولیش رو تو بنویس.</p>
+        <ul id="talkList"></ul>
+        <button type="button" class="link" id="talkMore" hidden>همه‌ی تجربه‌ها رو ببینم</button>
+        <button type="button" class="go" data-go="tell">نوشتن تجربه‌ی من</button>
+      </div>
+    </section>
+
+    <section class="step" id="tell" data-bg="hands" hidden>
+      <h1 tabindex="-1">تجربه‌ت رو <b>این‌جا بنویس</b></h1>
+      <div class="low" id="talkMine">
+        <p>یکی با حرف تو راه می‌افته. همه می‌بیننش.</p>
+        <form id="talkForm">
+          <label id="talkWhoBox">اسم و فامیل ثبت‌شده توی نفیس رو وارد کنید
+            <input id="talkWho" autocomplete="name" maxlength="60">
+          </label>
+          <textarea id="talkText" rows="3" maxlength="120" aria-label="تجربه‌ی تو" placeholder="چجوری انجامش دادی؟ این‌جا بنویس…"></textarea>
+          <p id="talkAs"></p>
+          <p class="note" id="talkNote" role="status"></p>
+          <button>تجربه‌م رو بذار</button>
+        </form>
+        <p class="mini">یا با یه ضربه بگو:</p>
+        <div class="chips" id="chips"></div>
+        <p class="mini">یا یکی از این‌ها رو بزن و کاملش کن:</p>
+        <div class="starts" id="starts"></div>
+      </div>
+    </section>
+
+    <section class="step" id="bill" hidden>
+      <h1 tabindex="-1">فاکتور <b>احتمالی</b></h1>
+      <div class="low">
+        <p>با این صفحه می‌بینی چقدر احتمال فروش داری. اسم آدم‌های دور و برت رو می‌نویسی و می‌زنی هر کی چی مصرف می‌کنه؛ بقیه‌ش رو خودش حساب می‌کنه.</p>
+        <p class="ask">مثلاً این‌جوریه؛ روش بزن:</p>
+        <a class="look" href="/faktor/#start"><img src="/faktor-look.webp" width="680" height="1121" alt="نمونه‌ی فاکتور احتمالی: سه نفر، سه محصول، جمع قیمت‌ها و سود احتمالی فروش"></a>
+        <ol class="how">
+          <li>اسم‌ها رو بنویس.</li>
+          <li>بزن هر کی چی لازم داره.</li>
+          <li>ببین چقدر سود می‌کنی و به کدوم بج می‌رسی.</li>
+        </ol>
+        <p class="small">خریدی ثبت نمی‌شه. عددها حدسه، قول نیست.</p>
+        <a class="pick go" href="/faktor/#start">فاکتور خودم رو بساز</a>
+      </div>
+    </section>
+
+    <section class="hill" id="hill" hidden>
+      <canvas id="view" aria-hidden="true"></canvas>
+      <div class="inner">
+        <h1 tabindex="-1" id="hillTitle"></h1>
+        <p id="hillText"></p>
+        <p class="last" id="last8" hidden></p>
+        <button type="button" class="go" id="hillMain"></button>
+        <p class="shared" role="status"></p>
+        <button type="button" class="second" id="mine" data-go="card" hidden>عکس آماده برای گروه</button>
+        <button type="button" class="second" id="tipNext" data-go="from" hidden>به نفر بعدی کمک کن</button>
+        <button type="button" class="second" id="more" hidden>امتیازم بیشتر شده؛ عکس تازه می‌دم</button>
+
+        <p class="dawn" id="dawn"></p>
+        <div class="giftSlot"></div>
+
+        <div class="badgeSlot"></div>
+        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+
+        <div class="block" id="board">
+          <h2>پنجاه نفر برتر <span class="days"></span></h2>
+          <p id="boardLeft"></p>
+          <ol class="names" id="topNames"></ol>
+          <button type="button" class="link" id="topMore" hidden>هر پنجاه نفر رو ببینم</button>
+        </div>
+
+        <button type="button" class="second" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
+        <button type="button" class="second" data-go="tell">نوشتن تجربه‌ی من</button>
+        <button type="button" class="second" data-go="film">کلیپ‌ها و قبل و بعد</button>
+
+        <div class="block" id="sourcesBlock" hidden>
+          <h2>امتیازها از کجا جور شده؟</h2>
+          <div id="sources"></div>
+        </div>
+
+        <div class="block">
+          <h2>هر جا گیر کردی، این‌جا رو باز کن</h2>
+          <div id="tips"></div>
+        </div>
+
+        <p class="end">این لیست می‌رسه دست هسته‌ی لیدرشیپ.</p>
+        <button type="button" class="link" id="notMe" hidden></button>
+      </div>
+    </section>
+
+    <section class="step" id="card" data-bg="top" hidden>
+      <h1 tabindex="-1">به گروهت بگو <b>انجامش دادی</b></h1>
+      <div class="low">
+        <canvas id="cardView" width="1080" height="1440" role="img" aria-label="عکس آماده برای گروه: من انجام دادم، تو هم انجامش بده"></canvas>
+        <input type="file" id="own" accept="image/*" hidden>
+        <div class="looks" role="group" aria-label="عکس گروه چه شکلی باشه؟">
+          <button type="button" id="lookOwn" aria-pressed="false"><canvas width="240" height="320" aria-hidden="true"></canvas><span><b>با عکس خودم</b><small id="ownText">انتخاب عکس</small></span></button>
+          <button type="button" id="lookPlain" aria-pressed="true"><canvas width="240" height="320" aria-hidden="true"></canvas><span><b>بدون عکس</b><small>با لوگوی بج</small></span></button>
+        </div>
+        <label class="zoom" id="zoomBox" hidden>اندازه‌ی عکس <input type="range" id="zoom" min="100" max="300" value="100"></label>
+        <p class="small" id="ownNote">عکست فقط توی همین گوشی روی کارت می‌شینه و جایی فرستاده نمی‌شه.</p>
+        <p class="ask" id="capAsk">کپشن آماده؛ همین رو کنار عکس بذار:</p>
+        <textarea id="caption" rows="9" aria-labelledby="capAsk"></textarea>
+        <button type="button" class="second" id="capCopy">کپی کپشن</button>
+        <button type="button" class="go" id="cardSend">بفرست توی گروه</button>
+        <p class="shared" id="cardNote" role="status"></p>
+        <button type="button" class="link" id="cardSave">عکس رو توی گوشیم ذخیره کن</button>
+        <button type="button" class="link" id="cardNext">ادامه</button>
+      </div>
+    </section>
+
+    <section class="step" id="prize" hidden>
+      <div class="neon">
+        <h1 tabindex="-1">همراه با <b>جایزه‌ی ویژه‌ی آموزشی</b></h1>
+        <p>برای حداقل بج ۱</p>
+      </div>
+      <div class="low">
+        <p class="big" id="prizeText"></p>
+        <ol class="how" id="prizeHow">
+          <li>بج ۱ رو بزن و عکس امتیازت رو همین‌جا بفرست.</li>
+          <li>تأیید که شد، کد خودت رو می‌گیری.</li>
+          <li id="prizeDay"></li>
+        </ol>
+        <div class="giftSlot"></div>
+        <button type="button" class="go" id="prizeGo">می‌خوام انجامش بدم</button>
+        <form id="prizeForm">
+          <label class="ask" for="prizeCode">کد جایزه داری؟ این‌جا بزن</label>
+          <input id="prizeCode" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="۱۲۳ ۴۵۶ ۷۸۹">
+          <p class="error" role="alert"></p>
+          <button class="second">باز کردن جایزه</button>
+        </form>
+        <p class="note" id="prizeAnswer" role="status"></p>
+        <a class="pick" id="prizeGet" download hidden>دانلود جلسه‌ی ویژه</a>
+      </div>
+    </section>
+
+    <!-- one block, moved to the page that is open: the six badges -->
+    <div class="block" id="badges" hidden>
+      <h2>شش بج، شش پله</h2>
+      <p id="badgesText"></p>
+      <ol id="ladder"></ol>
+    </div>
+
+    <!-- one block, moved to the page that is open: the member's own prize code -->
+    <div class="gift" id="gift" hidden>
+      <small>کد جایزه‌ی ویژه‌ی تو</small>
+      <b id="giftCode" dir="ltr"></b>
+      <p id="giftText"></p>
+      <button type="button" class="second" id="giftCopy">کپی کد</button>
+    </div>
+  </main>
+  <nav id="pager" aria-label="صفحه‌ی قبل و بعد" hidden><button type="button" id="prevPage">صفحه‌ی قبل</button><button type="button" id="nextPage">صفحه‌ی بعد</button></nav>
+  <noscript><p class="end">برای دیدن این صفحه، جاوااسکریپت مرورگرت رو روشن کن.</p></noscript>
+  <script src="/hill.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
