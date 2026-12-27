@@ -118,7 +118,7 @@ button:disabled { opacity: 0.6; }
 .dock button + button { padding-inline-start: 20px; border-inline-start: 1px solid var(--line); }
 .dock .talkN, .dock .days { display: block; min-height: 1.7em; margin: 0; font-size: 15px; font-weight: 400; color: var(--dim); }
 @media (hover: hover) and (pointer: fine) {
-  button:not(#prizeLine, .bill, .keys *, .film button, .starts *, .hold, .second, .link, .thanks, :disabled, .options *, .dock *, .chips *):hover, .pick:hover { background: #c6ecdb; }
+  button:not(.acts *, #prizeLine, .bill, .keys *, .film button, .starts *, .hold, .second, .link, .thanks, :disabled, .options *, .dock *, .chips *):hover, .pick:hover { background: #c6ecdb; }
   :is(.second, .thanks, .chips button):hover { border-color: var(--mint); }
   .go:hover::after { transform: translateX(-3px) rotate(45deg); }
   .go:hover::before { transform: translateX(-3px); }
@@ -342,6 +342,18 @@ a.pick { text-decoration: none; }
 #talkList b { font-size: 16px; font-weight: 700; color: var(--mint); }
 #talkList small { display: flex; align-items: center; gap: 8px; }
 #talkList img { width: 30px; height: 30px; }
+#talkList .acts { display: flex; gap: 4px; margin: 4px -10px 0; }
+#talkList .acts button { display: inline-flex; align-items: center; gap: 7px; width: auto; min-height: 44px; margin: 0; padding: 6px 10px; font-size: 15px; font-weight: 600; color: var(--dim); background: transparent; border-radius: 12px; }
+#talkList .acts button:active { background: rgb(180 227 206 / 0.14); }
+#talkList .acts svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+#talkList .acts [aria-pressed=true] { color: var(--mint); }
+#talkList .acts [aria-pressed=true] svg { fill: currentColor; }
+#talkList ul { list-style: none; margin: 6px 0 0; padding: 0 16px 0 0; border-right: 2px solid var(--line); }
+#talkList ul li { padding: 8px 0 4px; border: 0; }
+#replyForm { margin: 10px 0 6px; }
+#replyForm input { min-height: 50px; margin-bottom: 8px; padding: 8px 16px; font-size: 17px; }
+#replyForm textarea { padding: 10px 16px; font-size: 17px; }
+#replyForm button { min-height: 50px; margin-top: 8px; padding: 8px 20px; }
 #talkList i { font-style: normal; font-size: 14px; color: var(--dim); }
 
 /* ---------- the hill of everybody ---------- */

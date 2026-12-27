@@ -17,7 +17,7 @@ const keep = (change) => {
   try { localStorage.setItem(KEY, JSON.stringify(me)); } catch { /* the page still works, it only forgets */ }
 };
 
-let state = { count: 0, last: [], top: [], talk: [], talkCount: 0, waiting: [], chips: [], board: { from: '', to: '', left: 0 }, sources: [], stuck: [], tips: [], sourceNames: [], stuckList: [], goal: 5000, badges: [], films: [], prize: { day: '', open: false }, me: null };
+let state = { count: 0, last: [], top: [], talk: [], talkCount: 0, waiting: [], liked: [], chips: [], board: { from: '', to: '', left: 0 }, sources: [], stuck: [], tips: [], sourceNames: [], stuckList: [], goal: 5000, badges: [], films: [], prize: { day: '', open: false }, me: null };
 // on GitHub Pages the small answers come from our server; anywhere else from the same address
 const API = location.hostname === '2rooz-talaei.hooshmand-agent.net' ? 'https://2rooz-api.hooshmand-agent.net' : '';
 async function call(path, body, wait = 20000) {
@@ -689,13 +689,79 @@ function paintTalk() {
     box.focus();
     box.setSelectionRange(text.indexOf('…'), text.indexOf('…') + 1); // the next letter goes into the gap
   } })));
-  const line = (c, kind = '') => el('li', { className: kind }, el('small', {}, el('b', { textContent: c.name }), ...(kind ? [el('i', { textContent: 'منتظر تأیید' })] : c.badge ? [logo(c.badge), el('i', { textContent: `بج ${fa(c.badge)}` })] : [])), el('p', { textContent: c.text }));
+  const waiting = (to) => state.waiting.filter((c) => c.to === to).map((c) => line(c, 'wait'));
+  const line = (c, kind = '') => el('li', { className: kind }, el('small', {}, el('b', { textContent: c.name }), ...(kind ? [el('i', { textContent: 'منتظر تأیید' })] : c.badge ? [logo(c.badge), el('i', { textContent: `بج ${fa(c.badge)}` })] : [])), el('p', { textContent: c.text }), ...(kind ? [] : [acts(c)]));
+  const thread = (c) => {
+    const li = line(c);
+    const under = [...c.replies.map((r) => line(r)), ...waiting(c.id)];
+    if (under.length) li.append(el('ul', {}, ...under));
+    return li;
+  };
+  $('wall').querySelector('.low').insertBefore($('replyForm'), $('talkMore')); // out of the list before it is drawn again
   $('talkList').replaceChildren(
-    ...state.waiting.map((c) => line(c, 'wait')),
-    ...state.talk.slice(0, allTalk ? 50 : 5).map((c) => line(c)));
+    ...waiting(undefined),
+    ...state.talk.slice(0, allTalk ? 50 : 5).map(thread));
+  placeReply();
   $('talkMore').hidden = allTalk || state.talk.length <= 5;
   $('wallEmpty').hidden = !!(state.waiting.length + state.talk.length);
 }
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.5.4-.5a4.9 4.9 0 0 1 7 6.9z"/></svg>';
+function acts(c) {
+  const like = el('button', { type: 'button', innerHTML: HEART });
+  const count = like.appendChild(el('span'));
+  const paint = () => {
+    const on = state.liked.includes(c.id);
+    like.setAttribute('aria-pressed', on);
+    like.setAttribute('aria-label', `پسندیدن نوشته‌ی ${c.name}`);
+    count.textContent = c.likes ? fa(c.likes) : '';
+  };
+  const flip = (on) => {
+    state.liked = on ? [...state.liked, c.id] : state.liked.filter((id) => id !== c.id);
+    c.likes += on ? 1 : -1;
+    paint();
+  };
+  like.onclick = async () => {
+    const on = !state.liked.includes(c.id);
+    like.disabled = true;
+    flip(on);
+    try { await call('useful', { id: c.id, off: !on }); } catch { flip(!on); } finally { like.disabled = false; }
+  };
+  paint();
+  const box = el('div', { className: 'acts' }, like, el('button', { type: 'button', textContent: 'جواب', onclick: () => {
+    replyTo = replyTo === c.id ? '' : c.id;
+    $('replyNote').textContent = '';
+    placeReply();
+    if (replyTo) $(me.last ? 'replyText' : 'replyWho').focus();
+  } }));
+  box.dataset.id = c.id;
+  return box;
+}
+let replyTo = ''; // the sentence that is being answered
+function placeReply() {
+  const box = replyTo && $('talkList').querySelector(`[data-id="${replyTo}"]`);
+  $('replyForm').hidden = !box;
+  $('replyWho').hidden = !!(me.first && me.last);
+  if (box) box.after($('replyForm'));
+}
+$('replyForm').onsubmit = async (e) => {
+  e.preventDefault();
+  const button = $('replyForm').querySelector('button');
+  if (!(me.first && me.last)) {
+    const name = parts($('replyWho').value);
+    if (!name.last) { $('replyNote').textContent = 'اسم و فامیل هر دو رو بنویس.'; return $('replyWho').focus(); }
+    keep(name);
+    $('first').value = myName();
+  }
+  button.disabled = true;
+  try {
+    await call('talk', { name: myName(), text: $('replyText').value, to: replyTo });
+    $('replyText').value = replyTo = '';
+    button.blur();
+    await refresh();
+    paintTalk();
+    $('wallNote').textContent = 'جوابت رسید. بعد از یه نگاه، بقیه هم می‌بیننش.';
+  } catch (err) { $('replyNote').textContent = why(err); } finally { button.disabled = false; }
+};
 async function talk(what) {
   if (!(me.first && me.last)) {
     const name = parts($('talkWho').value);
@@ -1097,7 +1163,7 @@ async function refresh() {
   for (const n of document.querySelectorAll('.days')) n.textContent = month === last ? `${a} تا ${b} ${last}` : `${state.board.from} تا ${state.board.to}`;
   if (step === 'hill') paintHill();
   for (const n of document.querySelectorAll('.talkN')) n.textContent = state.talkCount ? `${fa(state.talkCount)} نوشته` : '';
-  if (step === 'wall') paintTalk();
+  if (step === 'wall' && !$('replyForm').contains(document.activeElement)) paintTalk(); // not under the fingers of somebody who is writing
   if (step === 'film') paintFilms();
 }
 setInterval(() => { if (!document.hidden && ['hill', 'film', 'name', 'wall', 'help'].includes(step)) refresh(); }, 40000);

@@ -10,7 +10,7 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="image" href="/foot.webp">
   <link rel="preload" as="font" type="font/woff2" href="/Vazirmatn-Light.woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=d28e9118">
+  <link rel="stylesheet" href="/style.css?v=f8281612">
 </head>
 <body>
   <!-- the neon line of the prize: on every page, it keeps writing itself -->
@@ -192,6 +192,12 @@
         <p class="note" id="wallNote" role="status"></p>
         <p id="wallEmpty" hidden>هنوز کسی چیزی ننوشته. اولیش رو تو بنویس.</p>
         <ul id="talkList"></ul>
+        <form id="replyForm" hidden>
+          <input id="replyWho" autocomplete="name" maxlength="60" aria-label="اسم و فامیل ثبت‌شده توی نفیس" placeholder="اسم و فامیل ثبت‌شده توی نفیس">
+          <textarea id="replyText" rows="2" maxlength="120" aria-label="جواب تو" placeholder="جوابت رو این‌جا بنویس…"></textarea>
+          <p class="note" id="replyNote" role="status"></p>
+          <button>بفرست</button>
+        </form>
         <button type="button" class="link" id="talkMore" hidden>همه‌ی تجربه‌ها رو ببینم</button>
         <button type="button" class="go" data-go="tell">نوشتن تجربه‌ی من</button>
       </div>
@@ -347,6 +353,6 @@
   <nav id="pager" aria-label="صفحه‌ی قبل و بعد" hidden><button type="button" id="prevPage">صفحه‌ی قبل</button><button type="button" id="nextPage">صفحه‌ی بعد</button></nav>
   <noscript><p class="end">برای دیدن این صفحه، جاوااسکریپت مرورگرت رو روشن کن.</p></noscript>
   <script src="/hill.js?v=321a9403"></script>
-  <script src="/app.js?v=21f7d5dd"></script>
+  <script src="/app.js?v=df8638ac"></script>
 </body>
 </html>
