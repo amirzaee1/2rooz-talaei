@@ -29,6 +29,7 @@
       <form class="low">
         <label class="ask" for="first">اسم و فامیل ثبت‌شده توی نفیس رو وارد کنید</label>
         <input id="first" placeholder="اسم و فامیل" autocomplete="name" enterkeyhint="go" maxlength="60">
+        <p class="exact">دقیقاً همون‌جوری که توی نفیس هست؛ وگرنه تأیید نمی‌شه.</p>
         <p class="error" role="alert"></p>
         <button class="go">بریم</button>
         <div class="dock">
@@ -130,7 +131,8 @@
               <div><dt>کل</dt><dd class="blank"></dd></div>
             </dl>
           </div>
-          <p class="small">این چهار تا عدد باید توی عکس معلوم باشن. من «امتیاز شخصی» رو می‌خونم.</p>
+          <p class="small">این چهار تا عدد و <b>کد HPH</b> بالای صفحه باید توی عکس کامل معلوم باشن.</p>
+          <div class="exactBox"><p>اسمی که نوشتی:</p><b id="sureName"></b><p>این باید <b>دقیقاً</b> همون اسم ثبت‌شده‌ی نفیس باشه. کد HPH توی عکس هم باید مال خودت باشه.</p><button type="button" class="link" data-go="name">اسمم رو درست می‌کنم</button></div>
         </div>
         <div class="scan" id="scan" hidden><img id="preview" alt="عکسی که فرستادی"><i></i></div>
         <p class="error" role="alert"></p>

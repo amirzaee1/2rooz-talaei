@@ -339,6 +339,7 @@ async function prepare(file) {
 const TITLE = $('photoTitle').innerHTML; // our own words
 let picture = null;
 function resetPhoto() {
+  $('sureName').textContent = myName();
   $('photoTitle').innerHTML = TITLE;
   $('how').hidden = $('pickLabel').hidden = $('privacy').hidden = false;
   $('scan').hidden = true;
@@ -392,6 +393,25 @@ async function send(typed) {
 }
 
 // ---------- the answer ----------
+const REFUSED = {
+  name: [['اسمت با نفیس', 'یکی نبود.'], '', 'اسم و فامیلت رو دقیقاً همون‌جوری بنویس که توی نفیس ثبت شده؛ بعد همون عکس رو دوباره بفرست.'],
+  code: [['کد HPH رو', 'توی نفیس پیدا نکردم.'], '', 'عکس تازه و کامل از «نمودار شماتیک» خودت بفرست.'],
+  points: [['امتیازت توی نفیس', 'هنوز به ۵٬۰۰۰ نرسیده.'], '', 'اگه تازه خرید کردی، یه کم دیگه عکس تازه بفرست.'],
+  other: [['عکست باید', 'دستی نگاه بشه.'], '', 'یه نفر نگاهش می‌کنه و خبرش همین‌جا می‌آد.'],
+};
+// the robot needs a minute or two: ask now and then while this member waits here
+function watch(left = 40) {
+  setTimeout(async () => {
+    if (step !== 'done' || !left) return;
+    await refresh();
+    const m = state.me;
+    if (step !== 'done' || !m) return;
+    if (m.checking) return watch(left - 1);
+    if (m.state === 'pending') return;
+    step = '';
+    answer({ state: m.state, why: m.why, points: m.points, place: m.place, code: m.code });
+  }, 5000);
+}
 function answer(out) {
   show('done');
   const { state: kind, points, left, place } = out;
@@ -404,7 +424,7 @@ function answer(out) {
   const won = kind === 'approved' ? badgeOf(points) : 0;
   $('doneBadge').hidden = !won;
   if (won) Object.assign($('doneBadge'), { src: `/badge-${won}.webp`, alt: `لوگوی بج ${fa(won)}` });
-  $('points').hidden = !points;
+  $('points').hidden = !points || kind === 'review';
   $('points').classList.toggle('long', points > 99999);
   if (!['approved', 'pending'].includes(kind)) $('trip').style.setProperty('--p', 0.86);
   $('bar').hidden = kind !== 'short';
@@ -420,6 +440,19 @@ function answer(out) {
     cheer(0.8);
     buzz([60, 80, 60, 80, 220]);
     keep({ step: 'hill' });
+  } else if (kind === 'pending' && out.checking) {
+    say(['رسید', `${me.first} جان!`], 'دارم با نفیس چک می‌کنم…', 'یکی دو دقیقه طول می‌کشه. می‌تونی صبر کنی یا بری و بعداً برگردی.');
+    main('ادامه', () => show('hill'));
+    keep({ step: 'hill' });
+    watch();
+  } else if (kind === 'review') {
+    say(...REFUSED[out.why] ?? REFUSED.other);
+    main(out.why === 'name' ? 'اسمم رو درست می‌کنم' : 'یه عکس دیگه', () => show(out.why === 'name' ? 'name' : 'photo'));
+    keep({ step: 'wait' });
+  } else if (kind === 'nocode') {
+    say(['کد HPH توی عکست', 'معلوم نیست.'], '', 'از کل صفحه‌ی «نمودار شماتیک» عکس بگیر؛ کد HPH و هر چهار تا عدد باید کامل معلوم باشن.');
+    main('یه عکس دیگه', () => show('photo'));
+    second('همین رو یه نفر نگاه کنه', () => { $('typeForm').hidden = false; $('doneSecond').hidden = true; $('typed').focus(); });
   } else if (kind === 'pending') {
     say(['رسید', `${me.first} جان!`], 'یه نفر عکست رو نگاه می‌کنه.', 'تأیید که بشه، اسمت می‌ره توی لیست. لازم نیست دوباره بفرستی.');
     main('ادامه', () => show('hill'));
@@ -596,7 +629,7 @@ function paintBoard(max) {
 function paintHill() {
   const mine = state.me;
   const n = state.count;
-  const refused = mine?.state === 'rejected';
+  const refused = mine?.state === 'rejected' || (mine?.state === 'review' && !!mine.why);
   document.body.dataset.tone = light(n) < 0.5 ? 'dark' : 'light';
   const next = LIGHTS.find((x) => x > n);
   $('dawn').textContent = !next ? 'هوا روشن شد. کار همه‌مونه!' : `با ${fa(next - n)} نفر دیگه، ${next === 250 ? 'خورشید درمی‌آد.' : 'هوا یه درجه روشن‌تر می‌شه.'}`;
@@ -605,13 +638,14 @@ function paintHill() {
   placeGift('hill');
   placeBadges('hill', mine?.state === 'approved' ? mine.points : 0);
   $('hillTitle').replaceChildren(...(n ? [el('b', { className: 'huge', textContent: fa(n) }), el('span', { textContent: 'نفر تا حالا هل دادن' })] : ['ماشین منتظر اولین نفره']));
-  $('hillText').textContent = refused ? `${mine.first}، عکست تأیید نشد. یه عکس تازه از «نمودار شماتیک» بفرست.` : mine
+  $('hillText').textContent = mine?.why && mine.state === 'review' ? `${REFUSED[mine.why][0].join(' ')} ${REFUSED[mine.why][2]}` : refused ? `${mine.first}، عکست تأیید نشد. یه عکس تازه از «نمودار شماتیک» بفرست.` : mine
     ? `تو نفر ${fa(mine.place)} هستی، ${mine.first}. ${mine.state === 'approved' ? 'با هل تو یه ذره رفتیم بالاتر.' : 'تأیید که بشه، اسمت می‌آد این‌جا.'}`
     : 'این ماشین مال همه‌ست. با هر نفر که پنج هزار تاش رو می‌زنه، یه ذره می‌ره بالاتر.';
   $('last8').hidden = !state.last.length;
   $('last8').textContent = `تازه رسیده‌ها: ${state.last.slice(0, 4).join('، ')}`;
-  $('hillMain').textContent = refused ? 'عکس تازه می‌فرستم' : mine ? 'نفر بعدی رو خودت صدا کن' : me.first ? 'منم می‌خوام هل بدم' : 'منم هستم';
-  $('hillMain').onclick = refused ? toPhoto : mine ? share : () => show(me.first ? 'ask' : 'name');
+  const rename = refused && mine.why === 'name';
+  $('hillMain').textContent = rename ? 'اسمم رو درست می‌کنم' : refused ? 'عکس تازه می‌فرستم' : mine ? 'نفر بعدی رو خودت صدا کن' : me.first ? 'منم می‌خوام هل بدم' : 'منم هستم';
+  $('hillMain').onclick = rename ? () => show('name') : refused ? toPhoto : mine ? share : () => show(me.first ? 'ask' : 'name');
   const bars = sourceBars();
   $('sourcesBlock').hidden = !bars.length;
   $('sources').replaceChildren(...bars);

@@ -383,6 +383,12 @@ details .card { padding-top: 2px; border: 0; }
 .names li.me:not(.tier) { outline: 2px solid var(--text); outline-offset: 1px; }
 #boardMe { color: var(--mint); font-weight: 600; }
 
+/* ---------- the exact name ---------- */
+.exact { margin: 8px 2px 0; font-size: 15px; color: var(--mint); }
+.exactBox { margin: 14px 0 0; padding: 14px 16px 6px; background: var(--card); border: 1.5px solid var(--mint); border-radius: 16px; }
+.exactBox p { margin: 0; font-size: 16px; }
+.exactBox > b { display: block; margin: 2px 0 6px; font-size: 24px; color: var(--mint); overflow-wrap: anywhere; }
+
 /* ---------- the badges and the way to the probable invoice ---------- */
 .score { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 #doneBadge { flex: none; width: min(29vw, 118px); height: auto; animation: win 0.7s 0.5s var(--out) both; }
