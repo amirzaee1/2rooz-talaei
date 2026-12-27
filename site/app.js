@@ -570,7 +570,6 @@ $('tipForm').onsubmit = async (e) => {
 };
 
 // ---------- the hill of everybody ----------
-let allTop = false;
 function startHill() {
   let d = 0.12;
   let walked = 0;
@@ -610,12 +609,12 @@ function placeBadges(id, points) {
 }
 // the table by points: a medal for the first three, then one colour to 10, one to 20, one for the rest
 const TIERS = [[3, 'سه نفر اول'], [10, 'تا نفر دهم'], [20, 'تا نفر بیستم'], [Infinity, 'توی مسیر بالا']];
-function paintBoard(max) {
+function paintBoard() {
   const list = state.top;
   const mine = state.me?.state === 'approved' ? list.findIndex((n) => n.name === state.me.name) : -1;
   const rows = [];
   let tier = -1;
-  list.slice(0, max).forEach((n, i) => {
+  list.forEach((n, i) => {
     const t = TIERS.findIndex(([end]) => i < end);
     if (t !== tier) rows.push(el('li', { className: `tier t${tier = t}`, textContent: TIERS[t][1] }));
     rows.push(el('li', { className: `t${t} r${i + 1}${i === mine ? ' me' : ''}` },
@@ -656,8 +655,7 @@ function paintHill() {
     box.dataset.i = i;
     return box;
   }));
-  paintBoard(allTop ? 100 : 20);
-  $('topMore').hidden = allTop || state.top.length <= 20;
+  paintBoard();
   $('boardLeft').textContent = state.board.left ? `تا آخر ${state.board.to} وقت هست؛ ${timeLeft()} مونده.` : 'جدول بسته شد. این‌ها نفرات برترن.';
   $('more').hidden = !mine || refused || !state.board.left;
   $('notMe').hidden = !mine;
@@ -669,7 +667,6 @@ function timeLeft() {
   return parts.join(' و ') || 'کمتر از یک ساعت';
 }
 $('more').onclick = toPhoto;
-$('topMore').onclick = () => { allTop = true; paintHill(); };
 $('notMe').onclick = () => {
   keep({ first: '', last: '', step: 'name', stuck: -1 });
   $('first').value = $('talkWho').value = '';
@@ -1024,8 +1021,29 @@ $('cardSave').onclick = () => { if (ready) { saveCard(); $('cardNote').textConte
 $('cardNext').onclick = () => show('hill');
 
 // ---------- start ----------
+// the table beyond the first part, down to the last person
+let boardTurn = 0;
+async function restOfBoard({ top, topCount }) {
+  const turn = ++boardTurn;
+  const all = [...top];
+  if (all.length >= topCount) return;
+  try {
+    while (all.length < topCount) {
+      const part = (await sure(`top?from=${all.length}`, undefined, 8000, 4)).top;
+      if (!part.length || turn !== boardTurn) break;
+      all.push(...part);
+    }
+  } catch {}
+  if (turn !== boardTurn) return;
+  state.top = all;
+  if (step === 'hill') paintBoard();
+}
 async function refresh() {
-  try { state = { ...state, ...await sure('state', undefined, 8000, 4) }; } catch { return; } // the page still works without the lists
+  try {
+    const fresh = await sure('state', undefined, 8000, 4);
+    state = { ...state, ...fresh, top: [...fresh.top, ...(state.top || []).slice(fresh.top.length, fresh.topCount)] }; // the old rest stays until the new one is here
+    restOfBoard(fresh);
+  } catch { return; } // the page still works without the lists
   myCode = state.me?.code || '';
   known ??= state.last;
   paintLine();
