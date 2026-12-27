@@ -29,7 +29,7 @@ async function call(path, body, wait = 20000) {
       ? { method: 'POST', headers: { 'Content-Type': API ? 'text/plain' : 'application/json' }, body: JSON.stringify(body), credentials: 'include', signal: abort.signal }
       : { cache: 'no-store', credentials: 'include', signal: abort.signal });
     const out = await res.json().catch(() => ({}));
-    if (!res.ok) throw Object.assign(new Error(out.error || 'نشد. یه بار دیگه بزن.'), { ours: true });
+    if (!res.ok) throw Object.assign(new Error(out.error || 'نشد. یه بار دیگه بزن.'), { ours: true, status: res.status });
     return out;
   } finally { clearTimeout(timer); }
 }
@@ -624,7 +624,7 @@ function paintBoard() {
   });
   $('topNames').replaceChildren(...(rows.length ? rows : [el('li', { className: 'none', textContent: 'جای اولین اسم خالیه.' })]));
   $('boardMe').hidden = mine < 0;
-  if (mine >= 0) $('boardMe').textContent = mine ? `تو الان نفر ${fa(mine + 1)} جدولی. با هر خرید می‌تونی بیای بالاتر!` : 'تو الان نفر اول جدولی!';
+  if (mine >= 0) $('boardMe').textContent = mine ? `تو الان نفر ${fa(mine + 1)} جدولی. هر وقت ارتقا دادی، دکمه‌ی پایین رو بزن.` : 'تو الان نفر اول جدولی!';
 }
 function paintHill() {
   const mine = state.me;
@@ -657,7 +657,7 @@ function paintHill() {
   }));
   paintBoard();
   $('boardLeft').textContent = state.board.left ? `تا آخر ${state.board.to} وقت هست؛ ${timeLeft()} مونده.` : 'جدول بسته شد. این‌ها نفرات برترن.';
-  $('more').hidden = !mine || refused || !state.board.left;
+  $('more').hidden = mine?.state !== 'approved' || !state.board.left;
   $('notMe').hidden = !mine;
   $('notMe').textContent = mine ? `${mine.first} نیستی؟ از اول شروع کن` : '';
 }
@@ -666,7 +666,33 @@ function timeLeft() {
   const parts = [[Math.floor(hours / 24), 'روز'], [hours % 24, 'ساعت']].filter(([n]) => n).map(([n, unit]) => `${fa(n)} ${unit}`);
   return parts.join(' و ') || 'کمتر از یک ساعت';
 }
-$('more').onclick = toPhoto;
+// more points since the picture: the server asks for the new number itself
+$('more').onclick = async () => {
+  const button = $('more');
+  const say = (text) => { $('climbNote').textContent = text; };
+  const before = state.me;
+  button.disabled = true;
+  say('دارم امتیاز تازه‌ت رو نگاه می‌کنم…');
+  try {
+    await call('climb', {});
+    for (let i = 0; i < 40; i++) {
+      await new Promise((r) => setTimeout(r, 3000));
+      await refresh();
+      if (!state.me?.checking) break;
+    }
+    const now = state.me;
+    if (!now || now.checking) say('جواب دیر رسید. چند دقیقه‌ی دیگه یه سر به جدول بزن.');
+    else if (now.points <= before.points) say('امتیازت هنوز همون قبلیه. خریدت که توی نفیس نشست، دوباره بزن.');
+    else {
+      const [was, is] = [badgeOf(before.points), badgeOf(now.points)];
+      say(`${is > was ? `مبارکه! بج ${fa(is)} شدی. ` : 'آفرین! امتیازت بیشتر شد. '}${now.rank < before.rank ? `از نفر ${fa(before.rank)} اومدی نفر ${fa(now.rank)}.` : `الان نفر ${fa(now.rank)} جدولی.`}`);
+      confetti();
+    }
+  } catch (e) {
+    if (e.status === 409) return toPhoto();
+    say(why(e));
+  } finally { button.disabled = false; }
+};
 $('notMe').onclick = () => {
   keep({ first: '', last: '', step: 'name', stuck: -1 });
   $('first').value = $('talkWho').value = '';
