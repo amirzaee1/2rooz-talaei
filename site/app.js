@@ -384,7 +384,8 @@ async function send(typed) {
     pic.parcel = id;
   }
   if (step === 'photo') $('photoTitle').textContent = 'دارم عددت رو می‌خونم…';
-  return sure('submit', { name: myName(), parcel: pic.parcel, original: pic.original, ...(typed !== undefined && { typed }) }, 40000, 3);
+  return sure('submit', { name: myName(), parcel: pic.parcel, original: pic.original, ...(typed !== undefined && { typed }) }, 40000, 3)
+    .catch((e) => { pic.parcel = ''; throw e; }); // the server may have dropped the pieces: send them again next time
 }
 
 // ---------- the answer ----------
