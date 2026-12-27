@@ -321,7 +321,7 @@ async function prepare(file) {
     do {
       url = canvas.toDataURL('image/jpeg', quality);
       quality -= 0.15;
-    } while (url.length > 500000 && quality > 0.35);
+    } while (url.length > 300000 && quality > 0.35);
     let original = ''; // helps spot the same file sent twice; only available over HTTPS or localhost
     if (crypto.subtle) {
       const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
@@ -570,8 +570,25 @@ function placeBadges(id, points) {
   $('badgesText').textContent = !have ? 'هر چی امتیاز ماهت بیشتر باشه، بجت بالاتره.' : next ? `فقط ${fa(next - points)} امتیاز دیگه تا بج ${fa(have + 1)}.` : 'رسیدی به بالاترین بج!';
   $('ladder').replaceChildren(...state.badges.map((min, i) => el('li', { className: !have ? '' : i < have ? 'got' : 'off' }, logo(i + 1), el('b', { textContent: `بج ${fa(i + 1)}` }), el('small', { textContent: fa(min) }))));
 }
-function names(box, list, max) {
-  box.replaceChildren(...(list.length ? list.slice(0, max).map((n) => el('li', {}, el('span', { textContent: n.name }), logo(n.badge))) : [el('li', { className: 'none', textContent: 'جای اولین اسم خالیه.' })]));
+// the table by points: a medal for the first three, then one colour to 10, one to 20, one for the rest
+const TIERS = [[3, 'سه نفر اول'], [10, 'تا نفر دهم'], [20, 'تا نفر بیستم'], [Infinity, 'توی مسیر بالا']];
+function paintBoard(max) {
+  const list = state.top;
+  const mine = state.me?.state === 'approved' ? list.findIndex((n) => n.name === state.me.name) : -1;
+  const rows = [];
+  let tier = -1;
+  list.slice(0, max).forEach((n, i) => {
+    const t = TIERS.findIndex(([end]) => i < end);
+    if (t !== tier) rows.push(el('li', { className: `tier t${tier = t}`, textContent: TIERS[t][1] }));
+    rows.push(el('li', { className: `t${t} r${i + 1}${i === mine ? ' me' : ''}` },
+      el('b', { className: 'rank', textContent: fa(i + 1) }),
+      el('span', { textContent: n.name }),
+      el('span', { className: 'sold' }, el('b', { textContent: fa(n.points) }), el('small', { textContent: 'امتیاز' })),
+      logo(n.badge)));
+  });
+  $('topNames').replaceChildren(...(rows.length ? rows : [el('li', { className: 'none', textContent: 'جای اولین اسم خالیه.' })]));
+  $('boardMe').hidden = mine < 0;
+  if (mine >= 0) $('boardMe').textContent = mine ? `تو الان نفر ${fa(mine + 1)} جدولی. ${fa(list[mine - 1].points - list[mine].points + 1)} امتیاز دیگه، یه پله بالاتری!` : 'تو الان نفر اول جدولی!';
 }
 function paintHill() {
   const mine = state.me;
@@ -601,9 +618,9 @@ function paintHill() {
     box.dataset.i = i;
     return box;
   }));
-  names($('topNames'), state.top, allTop ? 50 : 10);
-  $('topMore').hidden = allTop || state.top.length <= 10;
-  $('boardLeft').textContent = state.board.left ? `تا آخر ${state.board.to} وقت هست؛ ${timeLeft()} مونده.` : 'جدول بسته شد. این‌ها پنجاه نفر برترن.';
+  paintBoard(allTop ? 100 : 20);
+  $('topMore').hidden = allTop || state.top.length <= 20;
+  $('boardLeft').textContent = state.board.left ? `تا آخر ${state.board.to} وقت هست؛ ${timeLeft()} مونده.` : 'جدول بسته شد. این‌ها نفرات برترن.';
   $('more').hidden = !mine || refused || !state.board.left;
   $('notMe').hidden = !mine;
   $('notMe').textContent = mine ? `${mine.first} نیستی؟ از اول شروع کن` : '';

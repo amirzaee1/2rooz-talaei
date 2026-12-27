@@ -33,7 +33,7 @@
         <button class="go">بریم</button>
         <div class="dock">
           <button type="button" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
-          <button type="button" data-go="hill">پنجاه نفر برتر<i class="days"></i></button>
+          <button type="button" data-go="hill">نفرات برتر<i class="days"></i></button>
         </div>
       </form>
     </section>
@@ -134,7 +134,7 @@
         <div class="scan" id="scan" hidden><img id="preview" alt="عکسی که فرستادی"><i></i></div>
         <p class="error" role="alert"></p>
         <label class="pick" id="pickLabel"><input type="file" id="file" accept="image/*"><span>انتخاب عکس</span></label>
-        <p class="small" id="privacy">عکست فقط می‌ره دست هسته‌ی لیدرشیپ. روی سایت فقط اسمت و بجت دیده می‌شه.</p>
+        <p class="small" id="privacy">عکست فقط می‌ره دست هسته‌ی لیدرشیپ. روی سایت فقط اسمت، بجت و امتیازت دیده می‌شه.</p>
       </div>
     </section>
 
@@ -249,10 +249,11 @@
         <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
 
         <div class="block" id="board">
-          <h2>پنجاه نفر برتر <span class="days"></span></h2>
+          <h2>نفرات برتر <span class="days"></span></h2>
           <p id="boardLeft"></p>
+          <p id="boardMe" hidden></p>
           <ol class="names" id="topNames"></ol>
-          <button type="button" class="link" id="topMore" hidden>هر پنجاه نفر رو ببینم</button>
+          <button type="button" class="link" id="topMore" hidden>بقیه‌ی نفرها رو ببینم</button>
         </div>
 
         <button type="button" class="second" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
