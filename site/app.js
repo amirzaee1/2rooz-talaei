@@ -1052,6 +1052,19 @@ $('cardSend').onclick = async () => {
 };
 $('cardNext').onclick = () => show('hill');
 
+// ---------- the pages stay in their place: only up and down, no zoom ----------
+// Safari on the iPhone ignores user-scalable=no, so two fingers and sideways drags are stopped here too
+for (const t of ['gesturestart', 'gesturechange']) document.addEventListener(t, (e) => e.preventDefault(), { passive: false });
+let touch = null;
+document.addEventListener('touchstart', (e) => { touch = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  if (!e.cancelable) return;
+  if (e.touches.length > 1) return e.preventDefault();
+  if (!touch || e.target.closest?.('input, textarea')) return; // the zoom slider and moving inside a text
+  const [x, y] = [Math.abs(e.touches[0].clientX - touch[0]), Math.abs(e.touches[0].clientY - touch[1])];
+  if (x > 8 && x > y) e.preventDefault();
+}, { passive: false });
+
 // ---------- start ----------
 // the table beyond the first part, down to the last person
 let boardTurn = 0;
