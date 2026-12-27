@@ -238,7 +238,7 @@ body.paged #pickLabel { bottom: calc(81px + env(safe-area-inset-bottom)); }
 .film.soon b { font-size: 18px; line-height: 1.6; }
 .film.soon small { font-size: 15px; color: var(--dim); }
 
-/* ---------- the four keys of the main page ---------- */
+/* ---------- the keys of the main page ---------- */
 .keys { margin-top: 14px; border-radius: 18px; overflow: hidden; background: var(--card); }
 .keys button { display: flex; align-items: center; gap: 14px; min-height: 72px; margin: 0; padding: 10px 16px 12px 40px; border-radius: 0; text-align: start; color: var(--text); background: none; }
 .keys button + button { border-top: 1px solid var(--line); }
@@ -347,6 +347,7 @@ a.pick { text-decoration: none; }
 .inner > h1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-bottom: 8px; font-size: 25px; }
 .last { font-size: 15px; color: var(--dim); }
 .block { margin-top: 52px; }
+#board { scroll-margin-top: calc(var(--strip) + 14px); }
 #boardLeft { font-size: 16px; color: var(--dim); }
 #tips { border-bottom: 1px solid var(--line); }
 details { border-top: 1px solid var(--line); }

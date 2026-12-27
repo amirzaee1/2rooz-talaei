@@ -43,7 +43,8 @@ const why = (e) => (e.ours ? e.message : 'ارتباط قطع شد. یه بار 
 
 // ---------- moving from step to step ----------
 let step = '';
-let before = ''; // the page that was open before this one
+history.scrollRestoration = 'manual'; // every page goes back to its own place, see show()
+const mark = () => history.replaceState({ ...history.state, y: scrollY }, ''); // where this page was left
 let stop = () => {}; // stops the drawing of the step before
 const complain = (text) => { for (const p of $(step).querySelectorAll('.error')) p.textContent = text; };
 
@@ -58,18 +59,18 @@ function backdrop(name) {
   (next === a ? b : a).classList.remove('on');
 }
 
-function show(id, remember = true) {
+function show(id, remember = true, y = 0) {
   if (step === id) return;
+  if (remember && step) mark();
   stop();
   stop = () => {};
   document.querySelector('.confetti')?.remove();
   for (const v of document.querySelectorAll('.film video')) v.pause();
   $('gift').hidden = $('badges').hidden = true;
   for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== id;
-  const first = step === '';
-  before = step;
+  const n = history.state?.n || 0;
+  if (remember) history[step ? 'pushState' : 'replaceState']({ step: id, n: step ? n + 1 : n }, '');
   step = id;
-  if (remember) history[first ? 'replaceState' : 'pushState']({ step: id, n: first ? 0 : (history.state?.n || 0) + 1 }, '');
   document.body.dataset.step = id;
   backdrop($(id).dataset.bg);
   for (const n of document.querySelectorAll('.me')) n.textContent = me.first;
@@ -80,21 +81,22 @@ function show(id, remember = true) {
   document.body.classList.toggle('paged', !!PAGER[id]);
   $('prevPage').hidden = !prev;
   $('nextPage').hidden = !next;
-  scrollTo(0, 0);
+  scrollTo(0, y);
   $('trip').style.setProperty('--p', TRIP[id] ?? 0);
   $('trip').toggleAttribute('hidden', !(id in TRIP));
   const title = $(id).querySelector('h1');
   if (title) { byWord(title); title.focus({ preventScroll: true }); } // the push scene has no title
 }
 const TRIP = { name: 0.03, ask: 0.5, stuck: 0.57, help: 0.63, wait: 0.68, photo: 0.76, done: 1, from: 1, passed: 1, card: 1 }; // how far up the thin road
-// the page before and the page after; 'back' is the page this member came from
+// the page before and the page after. Back always goes where this member really came from;
+// the first name here is only for somebody who opened the site on this very page
 const PAGER = {
   film: ['name', 'wall'], wall: ['film', 'tell'], tell: ['wall', 'bill'], bill: ['tell', 'ask'], ask: ['bill', 'photo'], photo: ['ask'],
   done: ['photo', 'card'], card: ['back', 'hill'], hill: ['film'], push: ['film', 'ask'], prize: ['back', 'ask'],
   stuck: ['ask'], help: ['stuck', 'wait'], wait: ['help', 'ask'], from: ['hill'], passed: ['from', 'hill'],
 };
 const turn = (to) => {
-  if (to === 'back') return history.state?.n ? history.back() : show(me.last ? 'film' : 'name');
+  if (to === 'back') to = me.last ? 'film' : 'name';
   if (to === 'photo') return toPhoto();
   if (to === 'card' && !myCode) return show('hill'); // no picture for the group before the points are approved
   show(to === 'ask' && !me.last ? 'name' : to);
@@ -109,10 +111,11 @@ function byWord(title) {
 }
 // a light line and a bold end
 const headline = (id, light, bold) => $(id).replaceChildren(light, ' ', el('b', { textContent: bold }));
-onpopstate = (e) => { if (e.state?.step) show(e.state.step, false); };
+onpopstate = (e) => { if (e.state?.step) show(e.state.step, false, e.state.y); };
 document.addEventListener('click', (e) => {
   const go = e.target.closest('[data-go]');
   if (go) show(go.dataset.go === 'ask' && !me.last ? 'name' : go.dataset.go);
+  if (go && 'board' in go.dataset) $('board').scrollIntoView();
   wake(); // a phone allows sound only after a touch
 });
 
@@ -162,7 +165,7 @@ const enter = {
     });
   },
   hill: startHill,
-  wall() { allTalk = false; $('wallNote').textContent = ''; paintTalk(); },
+  wall() { $('wallNote').textContent = ''; paintTalk(); },
   tell() { $('talkNote').textContent = ''; paintTalk(); },
   card: startCard,
   prize() {
@@ -203,7 +206,7 @@ $('name').querySelector('form').onsubmit = (e) => {
 };
 $('first').value = myName();
 $('yes').onclick = toPhoto;
-$('prevPage').onclick = () => turn(PAGER[step]?.[0]);
+$('prevPage').onclick = () => (history.state?.n ? history.back() : turn(PAGER[step]?.[0]));
 $('nextPage').onclick = () => turn(PAGER[step]?.[1]);
 
 // ---------- drawing ----------
@@ -845,7 +848,7 @@ $('prizeForm').onsubmit = async (e) => {
 };
 $('prizeGo').onclick = () => show(me.first && me.last ? 'film' : 'name');
 
-for (const a of document.querySelectorAll('#bill a')) a.addEventListener('click', () => { try { sessionStorage.setItem('from', before === 'done' ? 'hill' : before); } catch { /* it opens anyway */ } });
+for (const a of document.querySelectorAll('#bill a')) a.addEventListener('click', () => { mark(); try { sessionStorage.setItem('came', '1'); } catch { /* it opens anyway */ } });
 
 // ---------- the picture for the group: made on this phone, sent nowhere by us ----------
 const photoOf = (src) => new Promise((resolve, reject) => { const i = new Image(); i.onload = () => resolve(i); i.onerror = reject; i.src = src; });
@@ -1000,15 +1003,20 @@ setInterval(() => { if (!document.hidden && ['hill', 'film', 'name', 'wall', 'he
 setInterval(() => { if (!document.hidden && !['push', 'photo', 'done'].includes(step)) live(); }, 8000);
 
 paintLine();
-show('name');
 (async () => {
+  // reloaded, or back from the invoice: the same page at the same place
+  let { step: at, y } = history.state || {};
+  if (at === 'done') at = 'hill'; // that answer is gone, the hill has the rest
+  if (!$(at)?.matches('main > section') || (!me.first && !['name', 'wall', 'tell', 'hill', 'prize'].includes(at))) at = '';
+  if (['film', 'wall', 'tell', 'bill', 'ask', 'push', 'photo'].includes(at)) { show(at, false, y); await refresh(); return scrollTo(0, y || 0); }
+  show('name', !at);
   await refresh();
   // a slow answer must not pull back somebody who has already typed or moved on
   if (step !== 'name' || (document.activeElement === $('first') && $('first').value)) return;
   if (state.me && !me.first) keep({ first: state.me.first });
-  let from; // came back from the invoice: the same page as before
-  try { from = sessionStorage.getItem('from'); sessionStorage.removeItem('from'); } catch { /* starts normally */ }
-  if (me.first && ['film', 'ask', 'help', 'hill'].includes(from)) return show(from);
+  if (at) return show(at === 'card' && !myCode ? 'hill' : at, false, y);
   const to = state.me && me.first ? 'hill' : me.first && me.step === 'wait' ? 'ask' : 'name';
-  if (to !== 'name') show(to);
+  if (to === 'name') return;
+  history.replaceState({ step: to, n: 0 }, '');
+  show(to, false);
 })();
