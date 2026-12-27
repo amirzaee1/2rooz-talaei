@@ -887,7 +887,7 @@ const photoOf = (src) => new Promise((resolve, reject) => { const i = new Image(
 let own = null; // { img, x, y, z }: the member's own picture inside the circle
 let withOwn = false;
 let written = false; // the member has changed the caption
-let ready = null; // the finished file; made in advance, because a phone opens its share sheet only right after a touch
+let ready = null; // the finished file (a promise); made in advance, because a phone opens its share sheet only right after a touch
 let drawn = 0;
 const CIRCLE = { x: 868, y: 226, r: 120 };
 // kind: 'plain' (the logo of the badge), 'own' (the member's picture) or 'empty' (where the picture would go)
@@ -958,14 +958,15 @@ async function drawCard() {
   $('ownText').textContent = !own ? 'انتخاب عکس' : withOwn ? 'عوض کردن' : 'آماده‌ست';
   $('zoomBox').hidden = !withOwn;
   main.classList.toggle('move', withOwn);
-  $('ownNote').textContent = withOwn ? 'با انگشت روی عکست بکش تا جاش درست بشه.' : 'عکست فقط توی همین گوشی روی کارت می‌شینه و جایی فرستاده نمی‌شه.';
-  main.toBlob((blob) => { if (turn === drawn && blob) ready = new File([blob], 'man-anjam-dadam.jpg', { type: 'image/jpeg' }); }, 'image/jpeg', 0.92);
+  $('ownNote').textContent = withOwn ? 'با انگشت روی عکست بکش تا جاش درست بشه.' : 'عکست جایی فرستاده نمی‌شه.';
+  ready = new Promise((done) => main.toBlob((blob) => done(blob && new File([blob], 'man-anjam-dadam.jpg', { type: 'image/jpeg' })), 'image/jpeg', 0.92));
 }
 function startCard() {
   if (!written) $('caption').value = `🎉🏆 من توی «چالش سربالایی» بج ${fa(badgeOf(state.me?.points || state.goal) || 1)} رو زدم!\n\n🚗 حالا نوبت توئه!\n👇 روی این لینک کلیک کن و تو هم وارد چالش شو:\n${location.origin}\n\n✍️ اسمت رو بنویس\n🎬 کلیپ‌ها رو ببین\n💪 شروع کن\n\n🎁 هر کی بج ۱ رو بزنه، یه جلسه‌ی آموزشی ویژه هم جایزه می‌گیره.\n\n⛰️🤝 منتظر کسی نباش؛ تا بالای تپه با همیم!`;
   $('caption').style.height = 'auto';
   $('caption').style.height = $('caption').scrollHeight + 4 + 'px';
   $('cardNote').textContent = '';
+  $('saveHow').hidden = !IPHONE;
   drawCard().catch(() => { $('cardNote').textContent = 'عکس ساخته نشد. صفحه رو یه بار تازه کن.'; });
 }
 $('caption').oninput = () => { written = true; };
@@ -998,26 +999,58 @@ $('cardView').onpointerup = $('cardView').onpointercancel = () => { from = null;
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
-function saveCard() {
-  const url = URL.createObjectURL(ready);
-  el('a', { href: url, download: ready.name }).click();
+// One button for every phone. An iPhone lets a page into Photos only through its own sheet («Save Image»);
+// an Android phone puts a downloaded picture in its gallery. A browser inside another app may refuse both:
+// then the picture is shown large, to be held and saved.
+const IPHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const INSIDE_APP = /; wv\)|Telegram|Instagram|FBAN|FBAV/.test(navigator.userAgent);
+async function holdPicture() {
+  const file = await ready;
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    $('holdPic').src = reader.result; // not a blob address: some phones cannot save those
+    $('holdText').textContent = IPHONE ? 'انگشتت رو روی عکس نگه دار، بعد «Save to Photos» رو بزن.' : 'انگشتت رو روی عکس نگه دار، بعد «ذخیره‌ی تصویر» رو بزن. اگه نشد، از همین عکس اسکرین‌شات بگیر.';
+    if (!$('saveBox').open) $('saveBox').showModal();
+  };
+  reader.readAsDataURL(file);
+}
+function download(file) {
+  const url = URL.createObjectURL(file);
+  el('a', { href: url, download: file.name }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
+$('holdClose').onclick = () => $('saveBox').close();
+$('saveBox').onclick = (e) => { if (e.target === $('saveBox')) $('saveBox').close(); };
+$('cardHelp').onclick = holdPicture;
+$('cardSave').onclick = async () => {
+  const file = await ready;
+  if (!file) return;
+  $('cardNote').textContent = '';
+  if (IPHONE) {
+    if (!navigator.canShare?.({ files: [file] })) return holdPicture();
+    // the picture alone: with words beside it the sheet may leave «Save Image» out
+    try { await navigator.share({ files: [file] }); $('cardNote').textContent = 'اگه «Save Image» رو زدی، عکس توی Photos گوشیته.'; } catch (e) { if (e.name !== 'AbortError') holdPicture(); }
+    return;
+  }
+  if (INSIDE_APP) return holdPicture();
+  download(file);
+  $('cardNote').textContent = 'ذخیره شد! توی گالری گوشیت، پوشه‌ی Download.';
+};
 $('capCopy').onclick = async () => {
   if (await copy($('caption').value)) { $('capCopy').textContent = 'کپی شد'; return; }
   $('caption').select(); // no clipboard without HTTPS: leave it selected
 };
 $('cardSend').onclick = async () => {
-  if (!ready) return;
+  const file = await ready;
+  if (!file) return;
   const text = $('caption').value;
   copy(text); // many messengers take only the picture, so the words also wait on the clipboard
-  if (navigator.canShare?.({ files: [ready] })) {
-    try { await navigator.share({ files: [ready], text }); $('cardNote').textContent = 'اگه کپشن کنار عکس نیومد، توی گروه بچسبونش؛ کپی شده.'; return; } catch (e) { if (e.name === 'AbortError') return; }
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  saveCard();
-  $('cardNote').textContent = 'عکس ذخیره شد و کپشن کپی شد. حالا هر دو رو بذار توی گروه.';
+  $('cardSave').click();
 };
-$('cardSave').onclick = () => { if (ready) { saveCard(); $('cardNote').textContent = 'عکس ذخیره شد.'; } };
 $('cardNext').onclick = () => show('hill');
 
 // ---------- start ----------
