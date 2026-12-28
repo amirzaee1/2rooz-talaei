@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101f27">
+  <meta name="robots" content="noindex">
+  <title>قسمت ۱ با دل بچه‌ها چه کرد؟</title>
+  <link rel="icon" href="/doreh/icon-192.png">
+  <link rel="stylesheet" href="/doreh/doreh.css?v=b17c39c7">
+  <script src="/compat.js?v=6a506840"></script>
+</head>
+<body>
+  <main id="nazar">
+    <h1>قسمت ۱ با دل بچه‌ها <b>چه کرد؟</b></h1>
+    <p class="tip">این دوره درباره‌ی نگاه ما به فراوانیه و از آیه‌های قرآن هم کمک گرفته. با هر باوری، ببین کدوم حرفش به کارت میاد.</p>
+    <p class="note" id="note" role="status"></p>
+    <button type="button" class="second" id="again" hidden>دوباره</button>
+
+    <div id="first" hidden>
+      <p>اول قسمت ۱ رو ببین، بعد بگو با دلت چه کرد.</p>
+      <a class="go" href="/doreh/">دیدن قسمت ۱</a>
+      <button type="button" class="link" id="saw">دیدمش، می‌خوام جواب بدم</button>
+    </div>
+    <div id="list"></div>
+
+    <form id="say" hidden>
+      <label for="text">با حرف خودت بگو (اگه دوست داری)</label>
+      <textarea id="text" rows="3" maxlength="120" placeholder="یه جمله از دلت…"></textarea>
+      <p class="tip">بعد از تأیید، با اسم خودت همین‌جا میاد.</p>
+      <p class="error" role="alert"></p>
+      <button class="go">بفرست</button>
+    </form>
+    <section id="wordsBox" hidden>
+      <h2>حرف خود بچه‌ها</h2>
+      <ul id="words"></ul>
+    </section>
+    <a class="second" id="toCourse" href="/doreh/" hidden>کد داری؟ وارد دوره شو و جواب بده</a>
+    <a class="link" href="/">برگشت به چالش</a>
+  </main>
+  <script src="/doreh/nazar/nazar.js?v=7a2277b7"></script>
+</body>
+</html>

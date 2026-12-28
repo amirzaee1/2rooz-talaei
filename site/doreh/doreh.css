@@ -1060,6 +1060,118 @@ svg {
   margin-top: 34px;
 }
 
+a.go, a.second, a.link {
+  text-align: center;
+  color: var(--text);
+  border-radius: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.go {
+  color: var(--ink);
+}
+
+a.link {
+  color: var(--dim);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+#nazar .note {
+  text-align: start;
+}
+
+.ask {
+  margin-top: 34px;
+}
+
+.ask h2 {
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.choice {
+  text-align: start;
+  border: 1px solid var(--line);
+  background: rgba(28, 51, 61, .8);
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  margin-top: 10px;
+  padding: 12px 18px;
+  font-weight: 400;
+  display: flex;
+  overflow: hidden;
+}
+
+.choice:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--mint);
+  font-weight: 700;
+}
+
+.choice i {
+  transform-origin: 100%;
+  background: rgba(180, 227, 206, .16);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.choice span, .choice small {
+  position: relative;
+}
+
+.choice small {
+  color: var(--mint);
+  flex: none;
+  margin-inline-start: 14px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+#say, #wordsBox {
+  margin-top: 38px;
+}
+
+#words {
+  margin: 8px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+#words li {
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 14px 0;
+}
+
+#words p {
+  margin: 2px 0 0;
+}
+
+#words b, #words small {
+  display: inline-block;
+}
+
+#words b {
+  color: var(--mint);
+}
+
+#words small {
+  color: var(--dim);
+  margin-inline-start: 10px;
+  font-size: 14px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .go:hover {
     background: #c6ecdb;

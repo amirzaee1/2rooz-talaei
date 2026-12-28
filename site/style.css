@@ -2167,6 +2167,15 @@ a.pick {
   font-size: 16px;
 }
 
+.sorts {
+  margin: 14px 0 0;
+}
+
+.sorts [aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--mint);
+}
+
 #talkForm {
   position: relative;
 }
