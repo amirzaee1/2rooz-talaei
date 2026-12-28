@@ -831,49 +831,6 @@ svg {
   margin: 0;
 }
 
-.list {
-  border: 1px solid var(--line);
-  border-width: 1px 0;
-  margin-top: 22px;
-}
-
-.list summary {
-  cursor: pointer;
-  padding: 14px 2px;
-  font-weight: 600;
-}
-
-.list ol {
-  margin: 0;
-  padding: 0 0 10px;
-  list-style: none;
-}
-
-.list button {
-  text-align: start;
-  justify-content: space-between;
-  gap: 14px;
-  width: 100%;
-  min-height: 50px;
-  padding: 10px 2px;
-  font-size: 17px;
-  font-weight: 400;
-  display: flex;
-}
-
-.nogap .list button > :not([hidden]) ~ :not([hidden]) {
-  margin-inline-start: 14px;
-}
-
-.list time {
-  color: var(--dim);
-}
-
-.list .on button {
-  color: var(--mint);
-  font-weight: 700;
-}
-
 .wide {
   overflow: hidden;
 }
@@ -892,8 +849,8 @@ svg {
   left: 0;
 }
 
-.wide .list, .wide #part {
-  display: none;
+.wide #part, .wide .kinds, .wide .choices, .wide .rounds, .wide #driveDock {
+  display: none !important;
 }
 
 .wide .screen {
@@ -930,130 +887,6 @@ svg {
 .wide #play {
   width: 58px;
   height: 58px;
-}
-
-#work {
-  margin-top: 38px;
-}
-
-.workHead {
-  justify-content: space-between;
-  align-items: center;
-  display: flex;
-}
-
-.workHead svg {
-  width: 48px;
-  height: 48px;
-  transform: rotate(-90deg);
-}
-
-.workHead circle {
-  stroke: var(--line);
-  stroke-width: 4px;
-}
-
-.workHead #ring {
-  stroke: var(--mint);
-  stroke-dasharray: 100 200;
-  stroke-dashoffset: 100px;
-  transition: stroke-dashoffset .6s var(--out);
-}
-
-.task {
-  border-top: 1px solid var(--line);
-  margin-top: 26px;
-  padding-top: 22px;
-}
-
-.task h3 i {
-  text-align: center;
-  border: 1px solid var(--sage);
-  border-radius: 50%;
-  flex: none;
-  width: 36px;
-  height: 36px;
-  font-style: normal;
-  line-height: 34px;
-  transition: background .3s, color .3s;
-}
-
-.task.ok h3 i {
-  color: var(--ink);
-  background: var(--mint);
-}
-
-.task label:not(#verses *) {
-  margin-top: 0;
-}
-
-#verses {
-  margin: 0 0 18px;
-  padding: 0;
-  list-style: none;
-}
-
-#verses li {
-  border-bottom: 1px solid var(--line);
-  align-items: center;
-  display: flex;
-}
-
-#verses label {
-  cursor: pointer;
-  flex: 1;
-  align-items: center;
-  gap: 14px;
-  min-height: 56px;
-  margin: 0;
-  font-size: 18px;
-  display: flex;
-}
-
-.nogap #verses label > :not([hidden]) ~ :not([hidden]) {
-  margin-inline-start: 14px;
-}
-
-#verses input {
-  border: 1.5px solid var(--sage);
-  -webkit-appearance: none;
-  appearance: none;
-  border-radius: 9px;
-  flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: 0;
-  display: grid;
-}
-
-#verses input:checked {
-  background: var(--mint);
-  border-color: var(--mint);
-}
-
-#verses input:checked:after {
-  content: "";
-  border: solid var(--ink);
-  border-width: 0 3px 3px 0;
-  width: 8px;
-  height: 14px;
-  margin-top: -3px;
-  transform: rotate(45deg);
-}
-
-#verses button {
-  min-width: 64px;
-  min-height: 48px;
-  color: var(--mint);
-  font-size: 16px;
-  font-weight: 400;
-}
-
-#done.yes {
-  color: var(--mint);
-  border: 1px solid var(--sage);
-  background: none;
 }
 
 #install {

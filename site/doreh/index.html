@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; media-src https://2rooz-api.hooshmand-agent.net; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; media-src https://2rooz-api.hooshmand-agent.net blob:; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#101f27">
   <meta name="robots" content="noindex">
@@ -14,8 +14,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="/doreh/icon-180.png">
   <link rel="icon" href="/doreh/icon-192.png">
-  <link rel="stylesheet" href="/doreh/doreh.css?v=b17c39c7">
-  <script src="/compat.js?v=6a506840"></script>
+  <link rel="stylesheet" href="/doreh/doreh.css?v=d273efcd">
+  <link rel="stylesheet" href="/doreh/work.css?v=e14dc922">
+  <script src="/compat.js?v=1f19a2c9"></script>
 </head>
 <body>
   <main>
@@ -91,47 +92,43 @@
           <div class="times" dir="ltr"><span id="now">۰:۰۰</span><span id="all">۲۰:۲۲</span></div>
           <div class="keys" dir="ltr">
             <button type="button" id="speed" aria-label="سرعت پخش">۱×</button>
-            <button type="button" id="back" aria-label="ده ثانیه عقب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4 3.5v4h4"/></svg><small>۱۰</small></button>
+            <button type="button" id="back" aria-label="۱۵ ثانیه عقب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4 3.5v4h4"/></svg><small>۱۵</small></button>
             <button type="button" id="play" aria-label="پخش"><i></i></button>
-            <button type="button" id="ahead" aria-label="ده ثانیه جلو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M20 3.5v4h-4"/></svg><small>۱۰</small></button>
+            <button type="button" id="ahead" aria-label="۱۵ ثانیه جلو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M20 3.5v4h-4"/></svg><small>۱۵</small></button>
             <button type="button" id="wide" aria-label="تمام‌صفحه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
           </div>
         </div>
+        <div class="speedBar" id="speedBox" hidden></div>
         <p class="note" id="filmNote" role="status"></p>
-        <details class="list"><summary>بخش‌های این جلسه</summary><ol id="chapters"></ol></details>
+        <div class="kinds" id="kinds" role="group" aria-label="فیلم یا صدا" hidden></div>
+        <div class="choices"><button type="button" id="chapters"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H5M3 12H5M3 18H5M9 6H21M9 12H21M9 18H21"/></svg>فصل‌ها</button><button type="button" id="read"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V21"/></svg>متن درس</button><button type="button" id="toWork">تمرین روز اول</button></div>
+        <div class="rounds"><div class="roundPic"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle id="roundRing" cx="22" cy="22" r="19" pathLength="100"/></svg><b id="roundN">۰</b></div><p><b id="roundText"></b><small id="roundMore"></small></p></div>
+        <button type="button" id="driveDock" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 2-5q.5-1 2-1h8q1.5 0 2 1l2 5m-16 0h16c1 0 2 .8 2 2v5H2v-5c0-1.2 1-2 2-2ZM4 17v2.5M20 17v2.5M5 13.5h2m10 0h2"/></svg><span><b>حالت رانندگی</b><small>پخش صدای جلسه‌ی ۱</small></span><i aria-hidden="true"></i></button>
       </div>
 
       <div id="work">
-        <div class="workHead"><h2>تمرین جلسه‌ی ۱</h2><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle id="ring" cx="22" cy="22" r="18" pathLength="100"/></svg></div>
-        <p>یه دفترچه هم بردار؛ مهم نیست چه شکلیه. هر چی این‌جا می‌نویسی فقط روی گوشی خودت می‌مونه.</p>
-
-        <div class="task" data-task="vow">
-          <h3><i>۱</i>یه قول به خودت بده</h3>
-          <label for="vow">با زبون خودت بنویس. جوری که یه روز بی‌حوصله برگردی و بخونیش، یادت بیاد روز اول چه قراری گذاشتی.</label>
-          <textarea id="vow" rows="4" maxlength="2000" placeholder="من می‌خوام سه ماه با این دوره زندگی کنم…"></textarea>
-        </div>
-
-        <div class="task" data-task="verses">
-          <h3><i>۲</i>این هفت آیه رو خودت بخون</h3>
-          <p>هر کدوم رو خوندی، علامت بزن. با زدن ساعت، فیلم می‌ره همون‌جا.</p>
-          <ul id="verses"></ul>
-          <label for="word">کدوم کلمه‌ش توجهت رو جلب کرد؟</label>
-          <textarea id="word" rows="3" maxlength="2000"></textarea>
-        </div>
-
-        <div class="task" data-task="mine">
-          <h3><i>۳</i>چهار پنج آیه‌ی مشابه پیدا کن</h3>
-          <label for="mine">اسم سوره و شماره‌ی آیه رو بنویس.</label>
-          <textarea id="mine" rows="4" maxlength="2000"></textarea>
-        </div>
-
-        <button type="button" class="go" id="done">انجامش دادم</button>
-        <p class="note" id="doneNote" role="status"></p>
+        <div id="task"></div>
         <a class="second" id="toNazar" href="/doreh/nazar/" hidden>قسمت ۱ با دلت چه کرد؟ بگو</a>
       </div>
+
+      <div id="drive" role="dialog" aria-label="حالت رانندگی">
+        <div class="line"><small>روز اول</small><button type="button" id="dClose" aria-label="بستن حالت رانندگی">بستن ×</button></div>
+        <img src="/doreh/boat.webp" width="1050" height="558" alt="">
+        <h2>تکیه‌گاه</h2>
+        <p id="dPart"></p>
+        <div dir="ltr"><input type="range" id="dSeek" min="0" max="1223" step="1" value="0" aria-label="جای صدا"><div class="dTimes"><span id="dNow"></span><span>۲۰:۲۲</span></div></div>
+        <div class="remote" dir="ltr"><button type="button" id="dBack" aria-label="۱۵ ثانیه عقب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4 3.5v4h4"/></svg><small>۱۵</small></button><button type="button" id="dPlay" aria-label="پخش"><i></i></button><button type="button" id="dAhead" aria-label="۱۵ ثانیه جلو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M20 3.5v4h-4"/></svg><small>۱۵</small></button></div>
+        <div class="speedBar"></div>
+        <div class="line"><button type="button" id="dFilm">رفتن به فیلم</button><button type="button" id="dWork">تمرین روز اول</button></div>
+        <p id="dNote" role="status"></p>
+        <a id="dFile" target="_blank" rel="noopener">باز کردن فایل صدا</a>
+      </div>
+
+      <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheetIn"><div class="finder"><div><h2 id="sheetTitle"></h2><button type="button" id="dismiss" aria-label="بستن">×</button></div><input id="query" placeholder="جست‌وجو در متن جلسه" aria-label="جست‌وجو در متن جلسه"></div><div id="results"></div></div></dialog>
       <button type="button" class="second" id="install" hidden>گذاشتن روی صفحه‌ی اصلی گوشی</button>
     </section>
   </main>
-  <script src="/doreh/doreh.js?v=ac8b0d9e"></script>
+  <script src="/doreh/work.js?v=c9f1b9f4"></script>
+  <script src="/doreh/doreh.js?v=3c3979ea"></script>
 </body>
 </html>
