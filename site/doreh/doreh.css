@@ -640,6 +640,229 @@ svg {
   user-select: none;
 }
 
+#wish {
+  overscroll-behavior: contain;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  color: var(--text);
+  background: #111f27 url("/doreh/1.webp") 50% -56px / cover no-repeat;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.nowebp #wish {
+  background-image: url("/doreh/1.jpg");
+}
+
+#wish[open] {
+  justify-content: center;
+  animation: .5s both fade;
+  display: flex;
+}
+
+#wish:before, #wish:after {
+  content: "";
+  pointer-events: none;
+  border-radius: 50%;
+  width: 420px;
+  height: 420px;
+  position: fixed;
+}
+
+#wish:before {
+  animation: drift 2.6s var(--out) both;
+  background: radial-gradient(closest-side, rgba(120, 214, 180, .62), rgba(120, 214, 180, 0));
+  bottom: 30%;
+  right: -150px;
+}
+
+#wish:after {
+  animation: drift 3.2s var(--out) reverse both;
+  background: radial-gradient(closest-side, rgba(84, 150, 170, .8), rgba(84, 150, 170, 0));
+  bottom: -90px;
+  left: -170px;
+}
+
+.pane {
+  z-index: 1;
+  min-width: 0;
+  margin: auto 14px calc(14px + env(safe-area-inset-bottom));
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  background: linear-gradient(155deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .07) 42%, rgba(255, 255, 255, .1)), rgba(16, 31, 39, .34);
+  border-radius: 36px;
+  flex: 0 440px;
+  padding: 28px 24px 22px;
+  animation: .8s cubic-bezier(.22, 1, .36, 1) .1s both rise;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .55), inset 1px 0 rgba(255, 255, 255, .18), inset -1px 0 rgba(255, 255, 255, .18), inset 0 -1px rgba(255, 255, 255, .12), 0 24px 70px rgba(0, 0, 0, .45);
+}
+
+.pane:before {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .2), rgba(255, 255, 255, 0));
+  width: 46%;
+  animation: 1.5s ease-in-out .7s both sheen;
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+}
+
+.pane > * {
+  position: relative;
+}
+
+.pane h2 {
+  font-size: 7.4vw;
+  margin-bottom: 10px;
+  font-size: max(25px, min(7.4vw, 31px));
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.pane h2 b {
+  font-weight: 800;
+  display: block;
+}
+
+.pane h2:focus {
+  outline: none;
+}
+
+.pane p {
+  margin-bottom: 8px;
+}
+
+#wishName {
+  color: #e0f4ea;
+  margin: 0;
+  font-weight: 600;
+}
+
+#wishName:empty {
+  display: none;
+}
+
+.pane ul {
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.pane li {
+  animation: rise .6s calc(.45s + var(--i, 0) * 90ms) var(--out) both;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  font-size: 19px;
+  font-weight: 600;
+  display: flex;
+}
+
+.nogap .pane li > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 14px;
+}
+
+.pane li + li {
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+.pane li:nth-child(2) {
+  --i: 1;
+}
+
+.pane li:nth-child(3) {
+  --i: 2.2;
+}
+
+.pane li svg {
+  box-sizing: border-box;
+  stroke-width: 1.7px;
+  width: 46px;
+  height: 46px;
+  color: var(--mint);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .06));
+  border-radius: 50%;
+  flex: none;
+  padding: 11px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .5), 0 6px 16px rgba(0, 0, 0, .2);
+}
+
+.pane .go {
+  border-radius: 22px;
+  min-height: 62px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .7), 0 10px 30px rgba(120, 214, 180, .3);
+}
+
+#wish.bye {
+  opacity: 0;
+  transition: opacity .28s;
+  animation: none;
+}
+
+#wish.bye .pane {
+  transition: transform .28s;
+  animation: none;
+  transform: translateY(26px)scale(.98);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px)scale(.97);
+  }
+}
+
+@keyframes drift {
+  from {
+    opacity: 0;
+    transform: translate(-60px, 90px)scale(.7);
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-160%)rotate(14deg);
+  }
+
+  to {
+    transform: translateX(340%)rotate(14deg);
+  }
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .pane {
+    background: rgba(28, 51, 61, .95);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pane {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 #room header {
   align-items: center;
   gap: 12px;
@@ -1009,6 +1232,30 @@ a.link {
 
 #nazar .note {
   text-align: start;
+}
+
+#toWords {
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.nogap #toWords > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 10px;
+}
+
+#toWords svg {
+  width: 22px;
+  height: 22px;
+}
+
+#wordsBox {
+  scroll-margin-top: 16px;
+}
+
+#wordsBox h2:focus {
+  outline: none;
 }
 
 .ask {

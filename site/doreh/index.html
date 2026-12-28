@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="/doreh/icon-180.png">
   <link rel="icon" href="/doreh/icon-192.png">
-  <link rel="stylesheet" href="/doreh/doreh.css?v=856c0143">
+  <link rel="stylesheet" href="/doreh/doreh.css?v=3eb02f11">
   <link rel="stylesheet" href="/doreh/work.css?v=8ba1d347">
   <script src="/compat.js?v=1f19a2c9"></script>
 </head>
@@ -140,7 +140,18 @@
       <button type="button" class="second" id="install" hidden>گذاشتن روی صفحه‌ی اصلی گوشی</button>
     </section>
   </main>
-  <script src="/doreh/work.js?v=691b05eb"></script>
-  <script src="/doreh/doreh.js?v=d6ef64a1"></script>
+  <dialog id="wish" aria-labelledby="wishTitle"><div class="pane">
+    <p id="wishName"></p>
+    <h2 id="wishTitle" tabindex="-1">بعد از هر جلسه، <b>حس‌وحالت رو بگو</b></h2>
+    <p>لطفاً هر جلسه رو که گوش دادی، این‌جاها بگو با دلت چه کرد:</p>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM21 9.5a2 2 0 0 1 1 1.700V17a2 2 0 0 1-1.5 1.900V21.500L17 19h-4"/></svg>توی گروه‌های کاریت</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 11.500a2.5 2.5 0 0 1 0-5M1.5 17a4.5 4.5 0 0 1 2-3M19.5 11.500a2.5 2.5 0 0 0 0-5M22.5 17a4.5 4.5 0 0 0-2-3"/></svg>به افراد تیمت</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/></svg>به تیم‌ورک‌هات</li>
+    </ul>
+    <button type="button" class="go" id="wishOk">باشه، می‌گم</button>
+  </div></dialog>
+  <script src="/doreh/work.js?v=ac45ddcf"></script>
+  <script src="/doreh/doreh.js?v=4de9383a"></script>
 </body>
 </html>
