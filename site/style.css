@@ -2555,6 +2555,13 @@ details .card {
   display: grid;
 }
 
+.names small {
+  color: var(--c);
+  font-size: 16px;
+  font-weight: 400;
+  display: block;
+}
+
 .names img {
   width: 36px;
   height: 36px;
