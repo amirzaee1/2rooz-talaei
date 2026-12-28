@@ -14,7 +14,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="/doreh/icon-180.png">
   <link rel="icon" href="/doreh/icon-192.png">
-  <link rel="stylesheet" href="/doreh/doreh.css?v=d273efcd">
+  <link rel="stylesheet" href="/doreh/doreh.css?v=df4e8d88">
   <link rel="stylesheet" href="/doreh/work.css?v=e14dc922">
   <script src="/compat.js?v=1f19a2c9"></script>
 </head>
@@ -31,7 +31,12 @@
         <button type="button" class="link" id="forgot">کدم یادم رفته</button>
       </form>
       <form id="findForm" hidden>
-        <p>اسمی که توی چالش تأیید شد و کد عضویتت رو بنویس تا کدت رو بهت بدم.</p>
+        <h2>کدت یادت رفته؟ <b>الان پیداش می‌کنیم</b></h2>
+        <ol class="steps">
+          <li><span>اسم و فامیلت رو دقیقاً همون‌طور بنویس که توی چالش تأیید شد.</span></li>
+          <li><span>کد عضویتت رو بنویس؛ همون که با HPH شروع می‌شه و توی حساب نفیست هست.</span></li>
+          <li><span>دکمه رو بزن. کدت همین‌جا می‌آد و با همون وارد دوره می‌شی.</span></li>
+        </ol>
         <label for="name">اسم و فامیل ثبت‌شده توی نفیس</label>
         <input id="name" autocomplete="name" maxlength="60">
         <label for="hph">کد عضویت (HPH)</label>
@@ -39,6 +44,7 @@
         <p class="error" role="alert"></p>
         <button class="go">کدم رو پیدا کن</button>
         <button type="button" class="link" id="gotCode">کدم رو دارم</button>
+        <p class="tip">هنوز اسمت توی چالش تأیید نشده؟ پس هنوز کد نداری. <a href="/">از این‌جا عکست رو بفرست</a>.</p>
       </form>
       <div id="found" hidden>
         <p id="foundText"></p>
@@ -129,6 +135,6 @@
     </section>
   </main>
   <script src="/doreh/work.js?v=c9f1b9f4"></script>
-  <script src="/doreh/doreh.js?v=3c3979ea"></script>
+  <script src="/doreh/doreh.js?v=8c413c66"></script>
 </body>
 </html>

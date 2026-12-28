@@ -273,6 +273,16 @@ textarea:focus-visible {
   border-radius: 20px;
 }
 
+#findForm h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+#findForm a {
+  color: var(--mint);
+}
+
 #foundCode, #readyCode {
   font-size: 11vw;
   color: var(--mint);
