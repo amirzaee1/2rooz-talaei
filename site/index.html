@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; script-src 'self' 'sha256-BYfpTo7Mvb5Mp50CHDEhaksDICcmbtdsvSXpD3Jp0DA='; style-src 'self' 'sha256-Qnmj4NkWxPMhUrhWYLOkcpa+H92T1n4VdXJRonTj+yg='; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; script-src 'self' 'sha256-vejCKC3WYwc7BuSeodiVzGySXKw4FmQG9U8F2DRktFk='; style-src 'self' 'sha256-Qnmj4NkWxPMhUrhWYLOkcpa+H92T1n4VdXJRonTj+yg='; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#101f27">
 <meta name="robots" content="noindex">
@@ -2907,11 +2907,16 @@ details .card {
 }
 </style>
   <script>(function () {
-var files = ["/compat.js?v=81b229e9","/hill.js?v=19d333c7","/app.js?v=c4a2bbc4","/app2.js?v=28e2d8cd"], left = files.length, ready = false;
+var files = ["/compat.js?v=81b229e9","/hill.js?v=19d333c7","/app.js?v=c4a2bbc4","/app2.js?v=28e2d8cd"], left = files.length, ready = false, want;
 function run() {
 if (left || document.readyState === 'loading') return;
-ready = true;
-files.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
+files.forEach(function (src, i) {
+var s = document.createElement('script');
+s.src = src;
+s.async = false;
+if (i === files.length - 1) s.onload = function () { ready = true; if (want) want.click(); };
+document.body.appendChild(s);
+});
 }
 function bring(src, turn) {
 var stop = window.AbortController && new AbortController(), over = false;
@@ -2926,7 +2931,8 @@ fetch(src, stop ? { signal: stop.signal } : {}).then(function (r) { if (!r.ok) t
 }
 files.forEach(function (src) { bring(src, 1); });
 document.addEventListener('DOMContentLoaded', run);
-document.addEventListener('submit', function (e) { if (!ready) e.preventDefault(); }, true);
+document.addEventListener('submit', function (e) { if (!ready) { e.preventDefault(); want = e.target.querySelector('.go'); } }, true);
+document.addEventListener('click', function (e) { if (!ready && e.target.closest) want = e.target.closest('button') || want; }, true);
 })();</script>
 </head>
 <body>
