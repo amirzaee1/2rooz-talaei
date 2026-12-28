@@ -554,6 +554,92 @@ svg {
   }
 }
 
+.bell {
+  border: 1px solid var(--mint);
+  background: rgba(180, 227, 206, .12);
+  border-radius: 22px;
+  grid-template-columns: 44px 1fr;
+  gap: 4px 14px;
+  margin: 0 0 18px;
+  padding: 18px 18px 8px;
+  display: grid;
+}
+
+.bell > svg {
+  width: 34px;
+  height: 34px;
+  color: var(--mint);
+  transform-origin: 50% 10%;
+  margin: 4px auto 0;
+  animation: 2.6s ease-in-out .8s 3 ding;
+}
+
+.bell p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.bell b {
+  font-size: 19px;
+  display: block;
+}
+
+.bell .go, .bell .link {
+  grid-column: 1 / -1;
+}
+
+.bell .go {
+  margin-top: 10px;
+}
+
+.bell .link {
+  margin-top: 0;
+}
+
+.bellOn {
+  text-align: center;
+  color: var(--dim);
+  margin: 18px 0 0;
+  font-size: 15px;
+}
+
+.bellOn button {
+  min-height: 44px;
+  color: var(--mint);
+  text-underline-offset: 6px;
+  padding: 4px 8px;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+@keyframes ding {
+  0%, 40%, 100% {
+    transform: none;
+  }
+
+  8%, 24% {
+    transform: rotate(14deg);
+  }
+
+  16%, 32% {
+    transform: rotate(-14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bell > svg {
+    animation: none;
+  }
+}
+
+#film, .screen, img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 #room header {
   align-items: center;
   gap: 12px;

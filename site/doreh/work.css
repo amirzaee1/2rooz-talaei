@@ -444,14 +444,6 @@
   margin: 0;
 }
 
-#dFile {
-  color: var(--mint);
-  padding: 8px;
-  font-size: 15px;
-  text-decoration: none;
-  display: block;
-}
-
 #sheet {
   width: calc(100% - 28px);
   max-width: 480px;
