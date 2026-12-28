@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; script-src 'self' 'sha256-DSHy5yKPDAY4M5ucMndQhD6szJ+jo6IptdJ5llLdUiw='; style-src 'self' 'sha256-hJ3YEcG01qi1MroPVWJII1Um7CAPH8p0WGyH+suLcW0='; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; script-src 'self' 'sha256-04rHbDI7qTMzf1iN9A5BxU8n4ZRAoeeo0K4albLZ7Pw='; style-src 'self' 'sha256-rzvyMZjBlYhLYif+DA+J+qJub2Z4YUz9yPBS0vj2v8Q='; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#101f27">
 <meta name="robots" content="noindex">
@@ -2344,6 +2344,31 @@ a.pick {
   fill: currentColor;
 }
 
+#talkList .acts .more {
+  color: var(--mint);
+  margin-inline-start: auto;
+}
+
+#talkList .more:after {
+  content: "";
+  border: 2px solid;
+  border-width: 0 2px 2px 0;
+  width: 8px;
+  height: 8px;
+  margin: -5px 2px 0 0;
+  transition: transform .2s;
+  transform: rotate(45deg);
+}
+
+#talkList .more[aria-expanded="true"]:after {
+  margin-top: 5px;
+  transform: rotate(225deg);
+}
+
+#talkList ul[hidden] {
+  display: none;
+}
+
 #talkList ul {
   border-right: 2px solid var(--line);
   margin: 6px 0 0;
@@ -2985,7 +3010,7 @@ details .card {
 }
 </style>
   <script>(function () {
-var files = ["/compat.js?v=1f19a2c9","/hill.js?v=19d333c7","/app.js?v=c1197c4c","/app2.js?v=ee3f50bb"], left = files.length, ready = false, want;
+var files = ["/compat.js?v=1f19a2c9","/hill.js?v=19d333c7","/app.js?v=1e977d36","/app2.js?v=ee3f50bb"], left = files.length, ready = false, want;
 function run() {
 if (left || document.readyState === 'loading') return;
 files.forEach(function (src, i) {

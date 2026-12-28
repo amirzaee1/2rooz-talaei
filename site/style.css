@@ -2332,6 +2332,31 @@ a.pick {
   fill: currentColor;
 }
 
+#talkList .acts .more {
+  color: var(--mint);
+  margin-inline-start: auto;
+}
+
+#talkList .more:after {
+  content: "";
+  border: 2px solid;
+  border-width: 0 2px 2px 0;
+  width: 8px;
+  height: 8px;
+  margin: -5px 2px 0 0;
+  transition: transform .2s;
+  transform: rotate(45deg);
+}
+
+#talkList .more[aria-expanded="true"]:after {
+  margin-top: 5px;
+  transform: rotate(225deg);
+}
+
+#talkList ul[hidden] {
+  display: none;
+}
+
 #talkList ul {
   border-right: 2px solid var(--line);
   margin: 6px 0 0;
