@@ -1,5 +1,5 @@
 window.PNGS = ["badge-1","badge-2","badge-3","badge-4","badge-5","badge-6","icons","21910","21911","21916","21920","21939","21940","21941","21942","21943","21944","21945","21946","21952","21953","21954"];
-window.RATIOS = [[".film",1],[".films:has(.big) .film:not(.big)",3],["#cardView",1],[".hero .vista",1],[".floaters .fl",0.86],[".cta .arr",1],[".fl",1],[".prod .pic",1],[".shelf img",1],[".vista",1.5],[".emblem",1]];
+window.RATIOS = [[".film",1],[".films:has(.big) .film:not(.big)",3],["#cardView",1],[".screen",0.5625],[".hero .vista",1],[".floaters .fl",0.86],[".cta .arr",1],[".fl",1],[".prod .pic",1],[".shelf img",1],[".vista",1.5],[".emblem",1]];
 // For old phones (iPhone 5s and 6 on iOS 12, Android 7 with an old browser): it runs first, in the oldest language,
 // and only adds what is missing. A new phone leaves here after a few quick questions. The style rules that go with
 // the classes set here are made by build.js.

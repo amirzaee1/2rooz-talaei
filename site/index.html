@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; script-src 'self' 'sha256-kVw6GL3/IPzneDKefq3ftMc9wFmGGtpND/T99sCW1vs='; style-src 'self' 'sha256-0f9TCL+fRsvwWhulF6+AGcGi4Y8KwbLSJD9pXSzgOzQ='; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; script-src 'self' 'sha256-hN1P2tjwZnh3Mm5htic+NZ3f+dcj2EJzz7TosCVQuck='; style-src 'self' 'sha256-nIP3odRhHIAqhB7L3bD+f3+KV6yyLIYpcybYpfwAKvE='; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#101f27">
 <meta name="robots" content="noindex">
@@ -2048,16 +2048,6 @@ a.pick {
   text-decoration: none;
 }
 
-#prizeCode {
-  text-align: center;
-  direction: ltr;
-  font-size: 24px;
-}
-
-#prizeForm {
-  margin-top: 26px;
-}
-
 .points {
   margin: 0;
 }
@@ -2972,7 +2962,7 @@ details .card {
 }
 </style>
   <script>(function () {
-var files = ["/compat.js?v=81b229e9","/hill.js?v=19d333c7","/app.js?v=00b4d057","/app2.js?v=28e2d8cd"], left = files.length, ready = false, want;
+var files = ["/compat.js?v=6a506840","/hill.js?v=19d333c7","/app.js?v=d0957879","/app2.js?v=28e2d8cd"], left = files.length, ready = false, want;
 function run() {
 if (left || document.readyState === 'loading') return;
 files.forEach(function (src, i) {
@@ -3286,14 +3276,7 @@ document.addEventListener('click', function (e) { if (!ready && e.target.closest
 </ol>
 <div class="giftSlot"></div>
 <button type="button" class="go" id="prizeGo">می‌خوام انجامش بدم</button>
-<form id="prizeForm">
-<label class="ask" for="prizeCode">کد جایزه داری؟ این‌جا بزن</label>
-<input id="prizeCode" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="۱۲۳ ۴۵۶ ۷۸۹">
-<p class="error" role="alert"></p>
-<button class="second">باز کردن جایزه</button>
-</form>
-<p class="note" id="prizeAnswer" role="status"></p>
-<a class="pick" id="prizeGet" download hidden>دانلود جلسه‌ی ویژه</a>
+<a class="pick" id="prizeGet" href="/doreh/">کد داری؟ وارد دوره شو</a>
 </div>
 </section>
 <div class="block" id="badges" hidden>

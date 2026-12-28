@@ -1,0 +1,18 @@
+{
+  "id": "/doreh/",
+  "name": "دوره فراوانی",
+  "short_name": "دوره فراوانی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/doreh/",
+  "scope": "/doreh/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101f27",
+  "theme_color": "#101f27",
+  "icons": [
+    { "src": "/doreh/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/doreh/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/doreh/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

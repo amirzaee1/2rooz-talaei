@@ -2036,16 +2036,6 @@ a.pick {
   text-decoration: none;
 }
 
-#prizeCode {
-  text-align: center;
-  direction: ltr;
-  font-size: 24px;
-}
-
-#prizeForm {
-  margin-top: 26px;
-}
-
 .points {
   margin: 0;
 }
