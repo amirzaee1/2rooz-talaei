@@ -1,361 +1,3243 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#101f27">
-  <meta name="robots" content="noindex">
-  <title>چالش سربالایی</title>
-  <link rel="icon" href="data:,">
-  <link rel="preload" as="image" href="/foot.webp">
-  <link rel="preload" as="font" type="font/woff2" href="/Vazirmatn-Light.woff2" crossorigin>
-  <script src="/compat.js?v=81b229e9"></script>
-  <link rel="stylesheet" href="/style.css?v=b83876f9">
+<meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'self'; script-src 'self' 'sha256-BYfpTo7Mvb5Mp50CHDEhaksDICcmbtdsvSXpD3Jp0DA='; style-src 'self' 'sha256-Qnmj4NkWxPMhUrhWYLOkcpa+H92T1n4VdXJRonTj+yg='; connect-src 'self' https://2rooz-api.hooshmand-agent.net">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#101f27">
+<meta name="robots" content="noindex">
+<title>چالش سربالایی</title>
+<link rel="icon" href="data:,">
+<link rel="preload" as="image" href="/foot.webp">
+<link rel="preload" as="font" type="font/woff2" href="/Vazirmatn-Light.woff2" crossorigin>
+<style>@font-face {
+  font-family: Vazir;
+  src: url("/Vazirmatn-Light.woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Vazir;
+  src: url("/Vazirmatn-Regular.woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Vazir;
+  src: url("/Vazirmatn-SemiBold.woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Vazir;
+  src: url("/Vazirmatn-Bold.woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #101f27;
+  --card: #1c333d;
+  --rule: #29454f;
+  --text: #f2f6f7;
+  --dim: #b5c4cb;
+  --mint: #b4e3ce;
+  --sage: #548576;
+  --mist: 208 222 221;
+  --line: rgba(205, 224, 226, .2);
+  --strip: calc(42px + env(safe-area-inset-top));
+  --out: cubic-bezier(.23, 1, .32, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  touch-action: pan-y;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--ink);
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  font: 400 18px / 1.9 Vazir, Tahoma, sans-serif;
+  overflow-x: clip;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+b {
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 10vw;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: max(32px, min(10vw, 44px));
+  font-weight: 300;
+  line-height: 1.38;
+}
+
+h1 b {
+  font-weight: 800;
+}
+
+h1:focus {
+  outline: none;
+}
+
+h1 .w {
+  animation: word .75s calc(var(--i) * 55ms) var(--out) both;
+  display: inline-block;
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(.55em);
+  }
+}
+
+h2 {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.6;
+  display: flex;
+}
+
+.nogap h2 > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 12px;
+}
+
+.days {
+  font-style: normal;
+  font-weight: 400;
+}
+
+h2 .days {
+  color: var(--mint);
+  flex: none;
+  font-size: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+#bg {
+  top: var(--strip);
+  width: 100%;
+  width: min(100%, 480px);
+  height: 68vh;
+  background: var(--ink);
+  height: 68svh;
+  position: absolute;
+  left: 50%;
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+
+#bg i {
+  opacity: 0;
+  background-size: cover;
+  transition: opacity .8s;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+#bg i.on {
+  opacity: 1;
+  animation: 18s ease-out both near;
+}
+
+#bg .foot {
+  background-image: url("/foot.webp");
+  background-position: 50% 62%;
+}
+
+.nowebp #bg .foot {
+  background-image: url("/foot.jpg");
+}
+
+#bg .alone {
+  background-image: url("/alone.webp");
+  background-position: 50% 74%;
+}
+
+.nowebp #bg .alone {
+  background-image: url("/alone.jpg");
+}
+
+#bg .hands {
+  background-image: url("/hands.webp");
+  background-position: 50% 70%;
+}
+
+.nowebp #bg .hands {
+  background-image: url("/hands.jpg");
+}
+
+#bg .top {
+  background-image: url("/top.webp");
+  background-position: 50% 78%;
+}
+
+.nowebp #bg .top {
+  background-image: url("/top.jpg");
+}
+
+#bg:after {
+  content: "";
+  background: linear-gradient(rgb(var(--mist) / .7), rgb(var(--mist) / 0) 110px),
+  linear-gradient(transparent 38%, rgba(16, 31, 39, .5) 62%, rgba(16, 31, 39, .9) 82%, var(--ink) 97%);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+@keyframes near {
+  from {
+    transform: scale(1.07);
+  }
+
+  to {
+    transform: scale(1.001);
+  }
+}
+
+:-webkit-any([data-step="push"], [data-step="hill"], [data-step="film"], [data-step="card"], [data-step="bill"], [data-step="prize"]) #bg {
+  display: none;
+}
+
+:is([data-step="push"], [data-step="hill"], [data-step="film"], [data-step="card"], [data-step="bill"], [data-step="prize"]) #bg {
+  display: none;
+}
+
+:-webkit-any([data-photo="hands"], [data-step="stuck"], [data-step="from"], [data-step="passed"]) #bg {
+  height: 54vh;
+  height: 54svh;
+}
+
+:is([data-photo="hands"], [data-step="stuck"], [data-step="from"], [data-step="passed"]) #bg {
+  height: 54vh;
+  height: 54svh;
+}
+
+[data-step="done"][data-photo="top"] #bg {
+  height: 50vh;
+  height: 50svh;
+}
+
+[data-step="done"] #bg .top {
+  background-position: 50% 42%;
+}
+
+:-webkit-any([data-step="help"], [data-step="wall"], [data-step="tell"]) #bg {
+  height: 40vh;
+  height: 40svh;
+}
+
+:is([data-step="help"], [data-step="wall"], [data-step="tell"]) #bg {
+  height: 40vh;
+  height: 40svh;
+}
+
+[data-step="photo"] #bg {
+  height: 30vh;
+  height: 30svh;
+}
+
+[data-tone="dark"] #bg:after {
+  background: linear-gradient(rgba(16, 31, 39, .72), rgba(16, 31, 39, 0) 120px), linear-gradient(transparent 34%, rgba(16, 31, 39, .55) 58%, rgba(16, 31, 39, .92) 80%, var(--ink) 96%);
+}
+
+[data-tone="dark"] .brand {
+  color: var(--text);
+}
+
+[data-tone="dark"] .trip path {
+  stroke: var(--text);
+}
+
+.brand {
+  z-index: 2;
+  top: calc(var(--strip) + 14px);
+  width: 100%;
+  width: min(100%, 480px);
+  color: var(--ink);
+  justify-content: space-between;
+  margin: 0;
+  padding: 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.brand span {
+  opacity: .82;
+}
+
+[data-step="push"] .brand {
+  display: none;
+}
+
+.trip {
+  z-index: 2;
+  top: calc(var(--strip) + 44px);
+  width: calc(100% - 48px);
+  width: calc(min(100%, 480px) - 48px);
+  position: absolute;
+  left: 50%;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.trip path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  transition: stroke-dasharray 1.1s var(--out), stroke-dashoffset 1.1s var(--out);
+}
+
+.trip path:first-child {
+  opacity: .2;
+}
+
+.trip path:nth-child(2) {
+  stroke-dasharray: var(--p) 2;
+}
+
+.trip path:nth-child(3) {
+  stroke-width: 9px;
+  stroke-dasharray: 0 2;
+  stroke-dashoffset: calc(var(--p) * -1);
+}
+
+main {
+  position: relative;
+}
+
+.step {
+  width: 100%;
+  width: min(100%, 480px);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 29vh 24px calc(24px + env(safe-area-inset-bottom));
+  padding: max(29vh, 180px) 24px calc(24px + env(safe-area-inset-bottom));
+  padding-top: 29vh;
+  padding-top: max(29vh, 180px);
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  margin: 0 auto;
+  padding-top: max(29svh, 180px);
+  display: flex;
+}
+
+.nogap .step > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 18px;
+}
+
+[data-photo="top"] #done {
+  padding-top: 43vh;
+  padding-top: 43svh;
+}
+
+#film, #wall, #tell, #bill, #card, #prize {
+  padding-top: 20vh;
+  padding-top: 20vh;
+  padding-top: max(20vh, 160px);
+  justify-content: flex-start;
+  padding-top: max(20svh, 160px);
+}
+
+#card, #bill, #prize {
+  padding-top: calc(var(--strip) + 88px);
+}
+
+#photo {
+  padding-top: 22vh;
+  padding-top: 22vh;
+  padding-top: max(22vh, 158px);
+  padding-top: max(22svh, 158px);
+}
+
+header p:not(.live) {
+  color: var(--dim);
+  animation: rise .6s .3s var(--out) both;
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.low > * {
+  animation: rise .6s .38s var(--out) both;
+}
+
+.low > :first-child {
+  animation-delay: .14s;
+}
+
+.low > :nth-child(2) {
+  animation-delay: .2s;
+}
+
+.low > :nth-child(3) {
+  animation-delay: .25s;
+}
+
+.low > :nth-child(4) {
+  animation-delay: .3s;
+}
+
+.low > :nth-child(5) {
+  animation-delay: .34s;
+}
+
+.low > .error {
+  animation-delay: 0s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.lines > :first-child {
+  animation-delay: .35s;
+}
+
+.lines > :nth-child(2) {
+  animation-delay: .95s;
+}
+
+.lines > :nth-child(3) {
+  animation-delay: 1.55s;
+}
+
+.lines > button {
+  animation-delay: 1.8s;
+}
+
+.lines p {
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.lines .big {
+  font-weight: 700;
+}
+
+.big {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.big:empty, .small:empty, .note:empty, .live:empty {
+  display: none;
+}
+
+.small {
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.live {
+  color: var(--dim);
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 0;
+  font-size: 16px;
+  display: flex;
+}
+
+.nogap .live > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 10px;
+}
+
+.live:before {
+  content: "";
+  background: var(--mint);
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 2px;
+  animation: 2.4s ease-out infinite live;
+}
+
+@keyframes live {
+  from {
+    box-shadow: 0 0 rgba(180, 227, 206, .5);
+  }
+
+  to {
+    box-shadow: 0 0 0 8px rgba(180, 227, 206, 0);
+  }
+}
+
+.goal {
+  margin-bottom: 2px;
+  font-size: 20px;
+}
+
+.goal b, .points, .huge {
+  font-size: 25vw;
+  color: var(--mint);
+  font-size: min(25vw, 108px);
+  font-weight: 300;
+  line-height: 1.15;
+  display: block;
+}
+
+.center {
+  text-align: center;
+}
+
+button, .pick {
+  text-align: center;
+  width: 100%;
+  min-height: 60px;
+  color: var(--ink);
+  background: var(--mint);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform .16s var(--out), background-color .16s ease, border-color .16s ease;
+  border: 0;
+  border-radius: 16px;
+  margin: 12px 0 0;
+  padding: 14px 24px;
+  font: 700 18px / 1.6 Vazir, Tahoma, sans-serif;
+  display: block;
+  position: relative;
+}
+
+button:active, .pick:active {
+  background: #9ed3ba;
+  transform: scale(.98);
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+.go:after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  transition: transform .2s var(--out);
+  border: 0 solid;
+  border-width: 0 0 2px 2px;
+  margin-top: -5px;
+  position: absolute;
+  top: 50%;
+  left: 26px;
+  transform: rotate(45deg);
+}
+
+.go:before {
+  content: "";
+  width: 20px;
+  height: 2px;
+  transition: transform .2s var(--out);
+  background: currentColor;
+  margin-top: -1.5px;
+  position: absolute;
+  top: 50%;
+  left: 26px;
+}
+
+.go:active:after {
+  transform: translateX(-4px)rotate(45deg);
+}
+
+.go:active:before {
+  transform: translateX(-4px);
+}
+
+.second, .thanks, .chips button {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: none;
+  font-weight: 600;
+}
+
+:is(.second, .thanks, .chips button):active {
+  background: rgba(180, 227, 206, .14);
+}
+
+.talkN {
+  color: var(--mint);
+  margin-inline-start: 10px;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.link {
+  min-height: 48px;
+  color: var(--dim);
+  background: none;
+  margin-top: 4px;
+  padding: 8px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.link:active {
+  color: var(--text);
+  background: none;
+}
+
+.options button {
+  text-align: start;
+  min-height: 62px;
+  color: var(--text);
+  border-top: 1px solid var(--line);
+  background: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 14px 2px 14px 34px;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.options button:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.options button:active {
+  background: rgba(180, 227, 206, .12);
+  transform: none;
+}
+
+.options button:after {
+  content: "";
+  border: solid var(--mint);
+  border-width: 0 0 1.5px 1.5px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  transform: rotate(45deg);
+}
+
+.dock {
+  border-top: 1px solid var(--line);
+  grid-template-columns: 1fr 1fr;
+  margin-top: 20px;
+  display: grid;
+}
+
+.dock button {
+  text-align: start;
+  min-height: 72px;
+  color: var(--text);
+  background: none;
+  border-radius: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.dock button:active {
+  color: var(--mint);
+  background: none;
+}
+
+.dock button + button {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 20px;
+}
+
+.dock .talkN, .dock .days {
+  min-height: 1.7em;
+  color: var(--dim);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:-webkit-any(.acts *, #prizeLine, .bill, .keys *, .film button, .starts *, .hold, .second, .link, .thanks, :disabled, .options *, .dock *, .chips *)):hover, .pick:hover {
+    background: #c6ecdb;
+  }
+
+  button:not(:is(.acts *, #prizeLine, .bill, .keys *, .film button, .starts *, .hold, .second, .link, .thanks, :disabled, .options *, .dock *, .chips *)):hover, .pick:hover {
+    background: #c6ecdb;
+  }
+
+  :is(.second, .thanks, .chips button):hover {
+    border-color: var(--mint);
+  }
+
+  .go:hover:after {
+    transform: translateX(-3px)rotate(45deg);
+  }
+
+  .go:hover:before {
+    transform: translateX(-3px);
+  }
+}
+
+input, textarea {
+  width: 100%;
+  min-height: 60px;
+  color: var(--text);
+  caret-color: var(--mint);
+  resize: none;
+  background: rgba(28, 51, 61, .8);
+  border: 1px solid #4d6a75;
+  border-radius: 16px;
+  padding: 14px 20px;
+  font: 400 19px / 1.6 Vazir, Tahoma, sans-serif;
+  transition: border-color .2s;
+  display: block;
+}
+
+input::placeholder {
+  color: #c3d0d6;
+  opacity: 1;
+}
+
+textarea::placeholder {
+  color: #c3d0d6;
+  opacity: 1;
+}
+
+input:focus-visible {
+  border-color: var(--mint);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(180, 227, 206, .2);
+}
+
+textarea:focus-visible {
+  border-color: var(--mint);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(180, 227, 206, .2);
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: inset 0 0 0 99px #2a3b43;
+}
+
+.ask {
+  margin: 0 2px 10px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.error {
+  color: var(--ink);
+  background: #f3cfd0;
+  border-radius: 14px;
+  margin: 10px 0 0;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.error:empty, .shared:empty {
+  display: none;
+}
+
+.shared {
+  text-align: center;
+  color: var(--mint);
+  overflow-wrap: anywhere;
+  margin: 10px 0 0;
+  font-size: 16px;
+}
+
+video {
+  background: #000;
+  display: block;
+}
+
+#push {
+  padding-top: calc(var(--strip) + 34px);
+  justify-content: space-between;
+  position: relative;
+}
+
+#road {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+#push > :not(canvas) {
+  position: relative;
+}
+
+#push:before {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(rgba(16, 31, 39, .72), rgba(0, 0, 0, 0));
+  height: 230px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: 0;
+}
+
+.say {
+  z-index: 2;
+  text-wrap: balance;
+  color: var(--text);
+  align-self: stretch;
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.hold {
+  touch-action: none;
+  border-radius: 50%;
+  width: 124px;
+  height: 124px;
+  margin: 16px auto;
+  padding: 0;
+  font-size: 21px;
+}
+
+.hold:before {
+  content: "";
+  border: 1.5px solid var(--mint);
+  border-radius: 50%;
+  animation: 2s ease-out infinite ring;
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  bottom: -13px;
+  left: -13px;
+}
+
+.hold:after {
+  content: "";
+  background: conic-gradient(var(--mint) calc(var(--d, 0) * 1turn), rgba(242, 246, 247, .2) 0);
+  border-radius: 50%;
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  bottom: -13px;
+  left: -13px;
+  -webkit-mask: radial-gradient(farthest-side, rgba(0, 0, 0, 0) calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, rgba(0, 0, 0, 0) calc(100% - 4px), #000 calc(100% - 3px));
+}
+
+.hold.down {
+  transform: scale(.94);
+}
+
+.hold.down:before {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes ring {
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+#photo h1 {
+  font-size: 7.8vw;
+  font-size: max(27px, min(7.8vw, 34px));
+}
+
+.how {
+  margin: 0 0 16px;
+  padding: 0;
+  padding-inline-start: 24px;
+  font-size: 17px;
+  list-style: persian;
+}
+
+.how li::marker {
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.sample {
+  color: #2f3a56;
+  background: #fff;
+  border-radius: 18px;
+  padding: 0 0 16px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.sampleTop {
+  border-bottom: 1px solid #eceff5;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  font-size: 16px;
+  display: flex;
+}
+
+.nogap .sampleTop > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 12px;
+}
+
+.menu {
+  background: linear-gradient(#5a6484, #5a6484) 0 / 100% 2px no-repeat;
+  border-block: 2px solid #5a6484;
+  width: 20px;
+  height: 14px;
+}
+
+.sampleCard {
+  background: linear-gradient(90deg, #1c48a6, #1a6df0);
+  border-radius: 12px;
+  align-content: center;
+  justify-items: center;
+  gap: 7px;
+  height: 52px;
+  margin: 12px 18px 0;
+  display: grid;
+}
+
+.sampleCard i {
+  background: rgba(255, 255, 255, .55);
+  border-radius: 9px;
+  width: 34%;
+  height: 7px;
+}
+
+.sampleCard i + i {
+  opacity: .7;
+  width: 48%;
+}
+
+.sample dl {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin: 12px 18px 0;
+  display: grid;
+}
+
+.sample dl > :nth-child(2n) {
+  text-align: left;
+}
+
+.sample dt {
+  color: #66708f;
+  font-size: 14px;
+}
+
+.sample dd {
+  margin: 0;
+  font-size: 20px;
+}
+
+.sample .blank {
+  background: #dde2ea;
+  border-radius: 9px;
+  width: 74px;
+  height: 12px;
+  display: inline-block;
+}
+
+.sample .hot {
+  box-shadow: 0 0 0 2px var(--sage);
+  background: #dff5ea;
+  border-radius: 16px;
+  justify-self: end;
+  margin: -6px -8px;
+  padding: 6px 14px;
+  animation: 1.8s ease-in-out infinite hot;
+  position: relative;
+}
+
+.hot dt {
+  color: #1f4b3e;
+  font-weight: 600;
+}
+
+.hot dd {
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@keyframes hot {
+  50% {
+    box-shadow: 0 0 0 6px rgba(84, 133, 118, .4);
+  }
+}
+
+.sample + .small {
+  margin: 14px 0 0;
+}
+
+.pick input {
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  position: absolute;
+}
+
+.pick:has(input:focus-visible) {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+#privacy {
+  text-align: center;
+  margin: 14px 0 0;
+}
+
+#pickLabel {
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 3;
+  box-shadow: 0 0 0 16px var(--ink);
+  clip-path: inset(-16px -24px -40px);
+  margin-top: 16px;
+  position: -webkit-sticky;
+  position: sticky;
+}
+
+.scan {
+  background: #fff;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.scan img {
+  width: 100%;
+  max-height: 56vh;
+  object-fit: contain;
+  max-height: 56dvh;
+  display: block;
+}
+
+.scan i {
+  background: linear-gradient(transparent, rgba(84, 133, 118, .5) 94%, var(--mint) 98.5%, transparent);
+  animation: 1.5s ease-in-out infinite alternate scan;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-96%);
+  }
+
+  to {
+    transform: translateY(4%);
+  }
+}
+
+#prizeLine {
+  z-index: 8;
+  min-height: var(--strip);
+  padding: env(safe-area-inset-top) 12px 0;
+  font-size: 4.1vw;
+  background: #060d11;
+  border-radius: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: max(14px, min(4.1vw, 16px));
+  line-height: 1.5;
+  display: flex;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  box-shadow: 0 1px #7df5c4, 0 2px 14px rgba(77, 255, 184, .5);
+}
+
+.nogap #prizeLine > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 9px;
+}
+
+#prizeLine:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+}
+
+#prizeLine:active {
+  background: #0c181f;
+  transform: none;
+}
+
+#prizeLine svg {
+  fill: none;
+  stroke: #d3ffeb;
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px #3df0ab);
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+
+#prizeLine span {
+  display: grid;
+  position: relative;
+}
+
+#prizeLine b {
+  white-space: nowrap;
+  grid-area: 1 / 1;
+  font-weight: 600;
+}
+
+#prizeLine #line1 {
+  color: #6fa892;
+}
+
+#prizeLine #line2 {
+  color: #e2fff2;
+  text-shadow: 0 0 5px #3df0ab, 0 0 14px rgba(61, 240, 171, .85), 0 0 26px rgba(61, 240, 171, .5);
+  animation: 7s linear infinite write;
+}
+
+#prizeLine i {
+  animation: 7s linear infinite pen;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+#prizeLine i:after {
+  content: "";
+  background: #e2fff2;
+  border-radius: 4px;
+  width: 4px;
+  height: 18px;
+  margin-top: -9px;
+  position: absolute;
+  top: 50%;
+  right: -2px;
+  box-shadow: 0 0 8px 2px #3df0ab;
+}
+
+@keyframes write {
+  0% {
+    clip-path: inset(-14px -14px -14px 100%);
+    opacity: 1;
+  }
+
+  34%, 86% {
+    clip-path: inset(-14px);
+    opacity: 1;
+  }
+
+  88% {
+    opacity: .35;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  93%, 100% {
+    clip-path: inset(-14px);
+    opacity: 0;
+  }
+}
+
+@keyframes pen {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  34% {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+
+  36%, 100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+.neon {
+  text-align: center;
+  background: rgba(61, 240, 171, .05);
+  border: 3px solid #d3ffeb;
+  border-radius: 26px;
+  padding: 26px 16px 22px;
+  animation: 1.5s linear both on;
+  box-shadow: 0 0 8px #3df0ab, 0 0 34px rgba(61, 240, 171, .45), inset 0 0 8px #3df0ab, inset 0 0 34px rgba(61, 240, 171, .25);
+}
+
+.neon h1, .neon p {
+  color: #e2fff2;
+  text-shadow: 0 0 6px #3df0ab, 0 0 20px rgba(61, 240, 171, .8), 0 0 44px rgba(61, 240, 171, .5);
+}
+
+.neon h1 {
+  font-size: 8.2vw;
+  font-size: max(26px, min(8.2vw, 36px));
+  line-height: 1.5;
+}
+
+.neon h1 b {
+  display: block;
+}
+
+.neon h1 .w {
+  animation: none;
+}
+
+.neon p {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+@keyframes on {
+  0%, 12% {
+    opacity: .2;
+  }
+
+  14%, 20% {
+    opacity: 1;
+  }
+
+  22%, 38% {
+    opacity: .25;
+  }
+
+  40%, 46% {
+    opacity: .9;
+  }
+
+  48%, 56% {
+    opacity: .4;
+  }
+
+  60%, 100% {
+    opacity: 1;
+  }
+}
+
+#pager {
+  z-index: 6;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px max(16px, calc(50% - 224px)) calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: rgba(12, 24, 31, .96);
+  justify-content: space-between;
+  gap: 10px;
+  display: flex;
+  position: fixed;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.nogap #pager > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 10px;
+}
+
+#pager button {
+  width: 48%;
+  min-height: 48px;
+  color: var(--text);
+  background: var(--card);
+  border-radius: 12px;
+  margin: 0;
+  padding: 6px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  position: relative;
+}
+
+@media (max-width: 345px) {
+  #pager button {
+    padding: 6px 20px;
+    font-size: 14.5px;
+  }
+}
+
+#pager button:active {
+  background: #234049;
+}
+
+#pager button:after {
+  content: "";
+  border-style: solid;
+  border-color: var(--mint);
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  position: absolute;
+  top: 50%;
+  transform: rotate(45deg);
+}
+
+#prevPage {
+  margin-inline-end: auto !important;
+}
+
+#prevPage:after {
+  border-width: 2px 2px 0 0;
+  right: 16px;
+}
+
+#nextPage {
+  margin-inline-start: auto !important;
+}
+
+#nextPage:after {
+  border-width: 0 0 2px 2px;
+  left: 16px;
+}
+
+body.paged {
+  padding-bottom: calc(65px + env(safe-area-inset-bottom));
+}
+
+body.paged .step {
+  min-height: calc(100vh - 65px);
+  min-height: calc(100vh - 65px - env(safe-area-inset-bottom));
+  min-height: calc(100dvh - 65px - env(safe-area-inset-bottom));
+}
+
+body.paged #pickLabel {
+  bottom: calc(81px + env(safe-area-inset-bottom));
+}
+
+#news {
+  z-index: 7;
+  top: calc(var(--strip) + 10px);
+  width: -webkit-max-content;
+  width: max-content;
+  max-width: 92%;
+  text-align: center;
+  max-width: min(92%, 440px);
+  color: var(--ink);
+  background: var(--mint);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .45s var(--out), opacity .3s ease, visibility 0s .45s;
+  border-radius: 16px;
+  margin: 0;
+  padding: 12px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  position: fixed;
+  left: 50%;
+  transform: translate(-50%, -30px);
+}
+
+#news.on {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  transform: translate(-50%);
+}
+
+.films {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+  display: grid;
+}
+
+.film {
+  aspect-ratio: 1;
+  background: var(--card);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.film .num {
+  text-align: center;
+  width: 38px;
+  height: 38px;
+  color: var(--ink);
+  background: var(--mint);
+  pointer-events: none;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 38px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.film.big .num {
+  display: none;
+}
+
+.film.big {
+  width: 100%;
+  max-height: 82vh;
+  background: #000;
+  order: -1;
+  grid-column: 1 / -1;
+  max-height: 82svh;
+}
+
+.films:has(.big) .film:not(.big) {
+  aspect-ratio: 3;
+  grid-column: 1 / -1;
+}
+
+.film video {
+  object-fit: cover;
+  border-radius: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+}
+
+.film.big video {
+  object-fit: contain;
+}
+
+.film button {
+  background: linear-gradient(rgba(0, 0, 0, 0) 50%, rgba(16, 31, 39, .85));
+  border-radius: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.film button b {
+  text-align: start;
+  color: var(--text);
+  font-size: 18px;
+  position: absolute;
+  top: auto;
+  right: 16px;
+  bottom: 12px;
+  left: 16px;
+}
+
+.film button i {
+  background: rgba(180, 227, 206, .95);
+  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px;
+  position: absolute;
+  top: 46%;
+  left: 50%;
+}
+
+.film button i:after {
+  content: "";
+  border: 10px solid rgba(0, 0, 0, 0);
+  border-width: 10px 0 10px 16px;
+  border-left-color: var(--ink);
+  position: absolute;
+  top: 17px;
+  left: 21px;
+}
+
+.film.soon {
+  background: linear-gradient(160deg, #29505a, #16303a);
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  display: flex;
+}
+
+.film.soon b {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.film.soon small {
+  color: var(--dim);
+  font-size: 15px;
+}
+
+.keys {
+  background: var(--card);
+  border-radius: 18px;
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.keys button {
+  text-align: start;
+  min-height: 72px;
+  color: var(--text);
+  background: none;
+  border-radius: 0;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 10px 16px 12px 40px;
+  display: flex;
+}
+
+.nogap .keys button > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 14px;
+}
+
+.keys button + button {
+  border-top: 1px solid var(--line);
+}
+
+.keys button:active {
+  background: #234049;
+  transform: none;
+}
+
+.keys svg {
+  fill: none;
+  width: 28px;
+  height: 28px;
+  stroke: var(--mint);
+  stroke-width: 1.6px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex: none;
+}
+
+.keys b {
+  font-size: 18px;
+  line-height: 1.6;
+  display: block;
+}
+
+.keys small {
+  color: var(--dim);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  display: block;
+}
+
+.keys .talkN {
+  white-space: nowrap;
+  margin-inline-start: auto;
+  font-size: 15px;
+}
+
+.keys button:after {
+  content: "";
+  border: solid var(--mint);
+  border-width: 0 0 2px 2px;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: rotate(45deg);
+}
+
+.look {
+  transition: transform .16s var(--out);
+  border-radius: 18px;
+  margin-bottom: 18px;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.look:active {
+  transform: scale(.98);
+}
+
+.look img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ba {
+  top: var(--strip);
+  width: 100%;
+  width: min(100%, 480px);
+  height: 44vh;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--ink);
+  height: 44svh;
+  min-height: 270px;
+  position: absolute;
+  left: 50%;
+  overflow: hidden;
+  transform: translateX(-50%);
+}
+
+.ba img {
+  object-fit: cover;
+  object-position: 50% 70%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.ba .after {
+  clip-path: inset(0 calc(100% - var(--x, 0) * 100%) 0 0);
+}
+
+.ba:after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(rgba(16, 31, 39, .72), transparent 120px), linear-gradient(transparent 62%, rgba(16, 31, 39, .75) 84%, var(--ink) 98%);
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.cut {
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--x, 0) * 100%);
+  background: linear-gradient(var(--text) 68%, transparent 84%);
+  pointer-events: none;
+  width: 2px;
+  margin-left: -1px;
+  position: absolute;
+}
+
+.cut:before {
+  content: "";
+  background: var(--text);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  margin: -25px;
+  position: absolute;
+  top: 52%;
+  left: 50%;
+}
+
+.cut:after {
+  content: "";
+  background: linear-gradient(45deg, transparent 44%, var(--ink) 44% 58%, transparent 58%) 13px 0 / 7px 5px, linear-gradient(-45deg, transparent 44%, var(--ink) 44% 58%, transparent 58%) 13px 4px / 7px 5px,
+  linear-gradient(-45deg, transparent 44%, var(--ink) 44% 58%, transparent 58%) 0 0 / 7px 5px, linear-gradient(45deg, transparent 44%, var(--ink) 44% 58%, transparent 58%) 0 4px / 7px 5px;
+  background-repeat: no-repeat;
+  width: 20px;
+  height: 9px;
+  margin: -5px -10px;
+  position: absolute;
+  top: 52%;
+  left: 50%;
+}
+
+.tag {
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 10px;
+  padding: 2px 16px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.9;
+  position: absolute;
+  bottom: 20%;
+}
+
+.tag.b {
+  color: var(--text);
+  opacity: calc((.86 - var(--x, 0)) * 12);
+  opacity: clamp(0, (.86 - var(--x, 0)) * 12, 1);
+  background: rgba(16, 31, 39, .72);
+  right: 16px;
+}
+
+.tag.a {
+  color: var(--ink);
+  background: var(--mint);
+  opacity: calc((var(--x, 0) - .18) * 12);
+  opacity: clamp(0, (var(--x, 0) - .18) * 12, 1);
+  left: 16px;
+}
+
+.ba input {
+  opacity: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 44px;
+  min-height: 0;
+  position: absolute;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.ba:has(input:focus-visible) .cut:before {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+
+#film {
+  padding-top: calc(var(--strip) + 270px - 22px);
+  padding-top: calc(var(--strip) + max(270px, 44vh) - 22px);
+  padding-top: calc(var(--strip) + 270px - 22px);
+  padding-top: calc(var(--strip) + max(270px, 44vh) - 22px);
+  padding-top: calc(var(--strip) + max(270px, 44svh) - 22px);
+  gap: 6px;
+}
+
+#film > :not(.ba) {
+  position: relative;
+}
+
+#film h1 {
+  font-size: 8vw;
+  font-size: max(27px, min(8vw, 36px));
+}
+
+.gift {
+  border: 1px solid var(--sage);
+  text-align: center;
+  background: rgba(180, 227, 206, .07);
+  border-radius: 18px;
+  margin: 16px 0;
+  padding: 16px 20px 18px;
+}
+
+.gift small {
+  color: var(--dim);
+  font-size: 16px;
+}
+
+.gift > b {
+  font-size: 11.5vw;
+  color: var(--mint);
+  -webkit-user-select: all;
+  user-select: all;
+  font-size: min(11.5vw, 48px);
+  font-weight: 300;
+  line-height: 1.5;
+  display: block;
+}
+
+.gift p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.gift button {
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.dawn {
+  color: var(--mint);
+  margin: 18px 0 0;
+  font-size: 16px;
+}
+
+.looks {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin: 12px 0 0;
+  display: grid;
+}
+
+.looks button {
+  text-align: start;
+  min-height: 0;
+  color: var(--text);
+  background: var(--card);
+  border: 1.5px solid rgba(0, 0, 0, 0);
+  border-radius: 14px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px;
+  display: flex;
+}
+
+.nogap .looks button > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 12px;
+}
+
+.looks button:active {
+  background: #234049;
+}
+
+.looks [aria-pressed="true"] {
+  border-color: var(--mint);
+}
+
+.looks canvas {
+  border-radius: 9px;
+  flex: none;
+  width: 72px;
+  height: 72px;
+}
+
+.looks b {
+  font-size: 16px;
+  line-height: 1.5;
+  display: block;
+}
+
+.looks small {
+  color: var(--dim);
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  display: block;
+}
+
+#cardView {
+  aspect-ratio: 1;
+  background: var(--card);
+  border-radius: 18px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#saveBox {
+  width: 92vw;
+  width: min(92vw, 460px);
+  max-height: 94vh;
+  color: var(--text);
+  background: var(--card);
+  border: 0;
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.nodialog dialog:not([open]) {
+  display: none;
+}
+
+.nodialog #saveBox {
+  z-index: 20;
+  box-sizing: border-box;
+  height: -webkit-fit-content;
+  height: fit-content;
+  margin: auto;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: auto;
+  box-shadow: 0 0 0 100vmax rgba(8, 16, 20, .86);
+}
+
+#saveBox::backdrop {
+  background: rgba(8, 16, 20, .86);
+}
+
+#saveBox p {
+  text-align: center;
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+#saveBox img {
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  border-radius: 14px;
+  width: 100%;
+  display: block;
+}
+
+#cardView.move {
+  touch-action: none;
+  cursor: grab;
+}
+
+.plain {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: none;
+  font-weight: 600;
+}
+
+.plain:active {
+  background: rgba(180, 227, 206, .14);
+}
+
+.zoom {
+  white-space: nowrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 16px;
+  display: flex;
+}
+
+.nogap .zoom > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 14px;
+}
+
+.zoom input {
+  min-width: 0;
+  min-height: 44px;
+  accent-color: var(--mint);
+  background: none;
+  border: 0;
+  flex: 1;
+  padding: 0;
+}
+
+#ownNote {
+  margin: 8px 2px 26px;
+}
+
+#caption {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+a.pick {
+  text-decoration: none;
+}
+
+#prizeCode {
+  text-align: center;
+  direction: ltr;
+  font-size: 24px;
+}
+
+#prizeForm {
+  margin-top: 26px;
+}
+
+.points {
+  margin: 0;
+}
+
+.points.long {
+  font-size: 16vw;
+  font-size: min(16vw, 70px);
+}
+
+.bar {
+  background: var(--line);
+  border-radius: 9px;
+  height: 6px;
+  margin: 8px 0 16px;
+  overflow: hidden;
+}
+
+.bar i {
+  background: var(--mint);
+  transform-origin: 100%;
+  height: 100%;
+  animation: fill 1.1s var(--out) both;
+  border-radius: 9px;
+  display: block;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+#typeForm {
+  margin: 6px 0;
+}
+
+.confetti {
+  pointer-events: none;
+  z-index: 9;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.card {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 16px 0 18px;
+}
+
+.card p {
+  margin: 2px 0 0;
+}
+
+.card small {
+  color: var(--mint);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.thanks {
+  border-radius: 12px;
+  width: auto;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 6px 18px;
+  font-size: 15px;
+}
+
+.source {
+  grid-template-columns: 1fr auto;
+  font-size: 17px;
+  line-height: 1.8;
+  display: grid;
+}
+
+.source b {
+  color: var(--mint);
+  font-weight: 300;
+}
+
+.source .bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  margin: 4px 0 14px;
+}
+
+#talkWhoBox {
+  margin-bottom: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  display: block;
+}
+
+#talkWhoBox input {
+  margin-top: 8px;
+}
+
+#talkAs {
+  color: var(--dim);
+  margin: 8px 2px 0;
+  font-size: 15px;
+}
+
+.chips {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  display: flex;
+}
+
+.nogap .chips > * {
+  margin-bottom: 8px;
+}
+
+.nogap .chips > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 8px;
+}
+
+.chips button {
+  border-radius: 12px;
+  width: auto;
+  min-height: 46px;
+  margin: 0;
+  padding: 8px 15px;
+  font-size: 16px;
+}
+
+#talkForm {
+  position: relative;
+}
+
+#talkForm textarea {
+  border: 1.5px dashed var(--sage);
+  font-size: 18px;
+}
+
+#talkForm textarea:focus {
+  border-style: solid;
+}
+
+#talkForm button {
+  margin-top: 6px;
+}
+
+.mini {
+  color: var(--dim);
+  margin: 14px 0 8px;
+  font-size: 15px;
+}
+
+.starts {
+  gap: 8px;
+  margin-bottom: 14px;
+  display: grid;
+}
+
+.starts button {
+  text-align: start;
+  min-height: 50px;
+  color: var(--text);
+  background: rgba(180, 227, 206, .09);
+  border-radius: 12px;
+  margin: 0;
+  padding: 10px 16px 10px 44px;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.starts button:after {
+  content: "";
+  background: var(--mint);
+  width: 14px;
+  height: 2px;
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: rotate(-45deg);
+}
+
+.starts button:active {
+  background: rgba(180, 227, 206, .2);
+}
+
+.note {
+  color: var(--mint);
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+
+#talkList {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#talkList li {
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 16px 0;
+}
+
+#talkList p {
+  margin: 4px 0 0;
+  font-size: 17px;
+}
+
+#talkList b {
+  color: var(--mint);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#talkList small {
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+
+.nogap #talkList small > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 8px;
+}
+
+#talkList img {
+  width: 30px;
+  height: 30px;
+}
+
+#talkList .acts {
+  gap: 4px;
+  margin: 4px -10px 0;
+  display: flex;
+}
+
+.nogap #talkList .acts > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 4px;
+}
+
+#talkList .acts button {
+  width: auto;
+  min-height: 44px;
+  color: var(--dim);
+  background: none;
+  border-radius: 12px;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+}
+
+.nogap #talkList .acts button > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 7px;
+}
+
+#talkList .acts button:active {
+  background: rgba(180, 227, 206, .14);
+}
+
+#talkList .acts svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8px;
+  width: 21px;
+  height: 21px;
+}
+
+#talkList .acts [aria-pressed="true"] {
+  color: var(--mint);
+}
+
+#talkList .acts [aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+#talkList ul {
+  border-right: 2px solid var(--line);
+  margin: 6px 0 0;
+  padding: 0 16px 0 0;
+  list-style: none;
+}
+
+#talkList ul li {
+  border: 0;
+  padding: 8px 0 4px;
+}
+
+#replyForm {
+  margin: 10px 0 6px;
+}
+
+#replyForm input {
+  min-height: 50px;
+  margin-bottom: 8px;
+  padding: 8px 16px;
+  font-size: 17px;
+}
+
+#replyForm textarea {
+  padding: 10px 16px;
+  font-size: 17px;
+}
+
+#replyForm button {
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 8px 20px;
+}
+
+#talkList i {
+  color: var(--dim);
+  font-size: 14px;
+  font-style: normal;
+}
+
+.hill {
+  width: 100%;
+  width: min(100%, 480px);
+  min-height: 100vh;
+  padding-top: var(--strip);
+  background: linear-gradient(#152b33, var(--ink) 700px);
+  margin: 0 auto;
+}
+
+#view {
+  width: 100%;
+  height: 44vh;
+  height: 44svh;
+  min-height: 290px;
+  display: block;
+  -webkit-mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, 0));
+  mask-image: linear-gradient(#000 72%, rgba(0, 0, 0, 0));
+}
+
+.inner {
+  padding: 0 24px calc(32px + env(safe-area-inset-bottom));
+  margin-top: -34px;
+  position: relative;
+}
+
+.inner > h1 {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  margin-bottom: 8px;
+  font-size: 25px;
+  display: flex;
+}
+
+.nogap .inner > h1 > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 14px;
+}
+
+.last {
+  color: var(--dim);
+  font-size: 15px;
+}
+
+.block {
+  margin-top: 52px;
+}
+
+#board {
+  scroll-margin-top: calc(var(--strip) + 14px);
+}
+
+#boardLeft {
+  color: var(--dim);
+  font-size: 16px;
+}
+
+#tips {
+  border-bottom: 1px solid var(--line);
+}
+
+details {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  cursor: pointer;
+  touch-action: manipulation;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 62px;
+  padding: 10px 2px;
+  font-size: 19px;
+  list-style: none;
+  display: flex;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:after {
+  content: "";
+  border: solid var(--mint);
+  width: 8px;
+  height: 8px;
+  transition: transform .2s var(--out);
+  border-width: 0 1.5px 1.5px 0;
+  flex: none;
+  margin: -4px 14px 0 6px;
+  transform: rotate(45deg);
+}
+
+details[open] summary:after {
+  transform: translateY(4px)rotate(225deg);
+}
+
+details .card {
+  border: 0;
+  padding-top: 2px;
+}
+
+.names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.names .none {
+  color: var(--dim);
+  padding: 10px 0;
+}
+
+.names li:not(:-webkit-any(.none, .tier)) {
+  --c: var(--dim);
+  background: #1a323b;
+  background: color-mix(in srgb, var(--c) 9%, #14262f);
+  border: 1px solid var(--line);
+  border-color: color-mix(in srgb, var(--c) 26%, transparent);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+  grid-template-columns: 40px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 9px 12px 9px 10px;
+  line-height: 1.45;
+  display: grid;
+}
+
+.names li:not(:is(.none, .tier)) {
+  --c: var(--dim);
+  background: #1a323b;
+  background: color-mix(in srgb, var(--c) 9%, #14262f);
+  border: 1px solid var(--line);
+  border-color: color-mix(in srgb, var(--c) 26%, transparent);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+  grid-template-columns: 40px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  padding: 9px 12px 9px 10px;
+  line-height: 1.45;
+  display: grid;
+}
+
+.names .tier {
+  color: var(--dim);
+  margin: 20px 0 8px;
+  font-size: 15px;
+}
+
+.names .tier:first-child {
+  margin-top: 6px;
+}
+
+.names li.t0:not(.tier) {
+  --c: #3df0ab;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.names li.t1:not(.tier) {
+  --c: #5cc8ff;
+}
+
+.names li.t2:not(.tier) {
+  --c: #b79cff;
+}
+
+.names .tier.t0 {
+  color: #3df0ab;
+}
+
+.names .tier.t1 {
+  color: #5cc8ff;
+}
+
+.names .tier.t2 {
+  color: #b79cff;
+}
+
+.names .rank {
+  width: 36px;
+  height: 36px;
+  color: var(--c);
+  background: rgba(180, 227, 206, .12);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  border-radius: 50%;
+  place-items: center;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+}
+
+.names img {
+  width: 36px;
+  height: 36px;
+}
+
+.names .t0 .rank {
+  color: #0d1c22;
+  background: var(--m);
+  width: 40px;
+  height: 40px;
+  font-size: 21px;
+  position: relative;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35);
+}
+
+.names .t0 .rank:before {
+  content: "";
+  z-index: -1;
+  background: var(--m);
+  opacity: .6;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 62%, 0 100%);
+  width: 22px;
+  height: 18px;
+  position: absolute;
+  top: 30px;
+}
+
+.names .t0 {
+  isolation: isolate;
+}
+
+.names .r1 {
+  --m: #3df0ab;
+  box-shadow: 0 0 26px rgba(61, 240, 171, .28);
+}
+
+.names .r2 {
+  --m: #e3edf0;
+}
+
+.names .r3 {
+  --m: #86c5ab;
+}
+
+.names li.me:not(.tier) {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+#boardMe {
+  color: var(--mint);
+  font-weight: 600;
+}
+
+#climbNote {
+  margin: 10px 2px 14px;
+}
+
+#more {
+  margin-bottom: 14px;
+}
+
+.exact {
+  color: var(--mint);
+  margin: 8px 2px 0;
+  font-size: 15px;
+}
+
+.exactBox {
+  background: var(--card);
+  border: 1.5px solid var(--mint);
+  border-radius: 16px;
+  margin: 14px 0 0;
+  padding: 14px 16px 6px;
+}
+
+.exactBox p {
+  margin: 0;
+  font-size: 16px;
+}
+
+.exactBox > b {
+  color: var(--mint);
+  overflow-wrap: anywhere;
+  margin: 2px 0 6px;
+  font-size: 24px;
+  display: block;
+}
+
+.score {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.nogap .score > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 12px;
+}
+
+#doneBadge {
+  width: 29vw;
+  width: min(29vw, 118px);
+  height: auto;
+  animation: win .7s .5s var(--out) both;
+  flex: none;
+}
+
+@keyframes win {
+  from {
+    opacity: 0;
+    transform: scale(.8)rotate(-14deg);
+  }
+}
+
+#ladder {
+  text-align: center;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+#ladder img {
+  width: 74px;
+  height: 74px;
+  margin: 0 auto 6px;
+  display: block;
+}
+
+#ladder b {
+  font-size: 16px;
+  line-height: 1.5;
+  display: block;
+}
+
+#ladder small {
+  color: var(--dim);
+  font-size: 15px;
+}
+
+#ladder .off img {
+  opacity: .38;
+}
+
+#ladder .got b {
+  color: var(--mint);
+}
+
+.bill {
+  text-align: start;
+  color: var(--text);
+  background: var(--card);
+  transition: transform .16s var(--out), background .16s;
+  border-radius: 16px;
+  margin: 14px 0 0;
+  padding: 14px 18px 16px 52px;
+  font-weight: 400;
+  text-decoration: none;
+  display: block;
+  position: relative;
+}
+
+.bill:active {
+  background: #234049;
+  transform: scale(.98);
+}
+
+.bill b {
+  color: var(--mint);
+  font-size: 18px;
+  line-height: 1.6;
+  display: block;
+}
+
+.bill span {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.bill:after {
+  content: "";
+  border: solid var(--mint);
+  border-width: 0 0 2px 2px;
+  width: 9px;
+  height: 9px;
+  margin-top: -5px;
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  transform: rotate(45deg);
+}
+
+.end {
+  text-align: center;
+  color: var(--dim);
+  margin: 44px 0 0;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, :before, :after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-height: 700px) {
+  #bg {
+    height: 56vh;
+    height: 56svh;
+  }
+
+  #bg:after {
+    background: linear-gradient(rgba(16, 31, 39, .72), rgba(16, 31, 39, 0) 120px), linear-gradient(transparent 30%, rgba(16, 31, 39, .62) 54%, rgba(16, 31, 39, .93) 76%, var(--ink) 95%);
+  }
+
+  body:not([data-step="hill"]) .brand {
+    color: var(--text);
+  }
+
+  .trip path {
+    stroke: var(--text);
+  }
+
+  .step {
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 31px;
+  }
+
+  .goal b, .points, .huge {
+    font-size: 76px;
+  }
+
+  .lines p {
+    margin-bottom: 8px;
+    font-size: 19px;
+  }
+
+  .hold {
+    width: 108px;
+    height: 108px;
+  }
+}
+
+.admin main {
+  width: 100%;
+  width: min(100%, 720px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+.admin main > * {
+  margin: 0 0 12px;
+}
+
+.admin .card {
+  background: var(--card);
+  border: 0;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+}
+
+.admin button {
+  border-radius: 12px;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 16px;
+}
+
+.admin a {
+  color: var(--mint);
+}
+
+.admin input::placeholder {
+  color: #5b6f78;
+}
+
+.admin select {
+  width: 100%;
+  min-height: 46px;
+  color: var(--ink);
+  background: var(--text);
+  border: 0;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font: 400 16px / 1.6 Vazir, Tahoma, sans-serif;
+}
+
+.admin input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 46px;
+  color: var(--ink);
+  background: var(--text);
+  border: 0;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font: 400 16px / 1.6 Vazir, Tahoma, sans-serif;
+}
+
+.tools {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.nogap .tools > * {
+  margin-bottom: 10px;
+}
+
+.nogap .tools > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 10px;
+}
+
+.row {
+  gap: 14px;
+  display: flex;
+}
+
+.nogap .row > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 14px;
+}
+
+.row img {
+  object-fit: cover;
+  background: var(--rule);
+  border-radius: 10px;
+  width: 96px;
+  height: 150px;
+  display: block;
+}
+
+.row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.row small, .check small {
+  color: var(--dim);
+  display: block;
+}
+
+.actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  display: flex;
+}
+
+.nogap .actions > * {
+  margin-bottom: 8px;
+}
+
+.nogap .actions > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 8px;
+}
+
+.admin .actions input {
+  width: 8em;
+}
+
+.check {
+  align-items: center;
+  gap: 12px;
+  display: flex;
+}
+
+.nogap .check > :not([hidden]) ~ :not([hidden]) {
+  margin-inline-start: 12px;
+}
+
+.check input {
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  accent-color: var(--sage);
+  flex: none;
+}
+
+.admin #login button {
+  width: 100%;
+  margin-top: 12px;
+}
+</style>
+  <script>(function () {
+var files = ["/compat.js?v=81b229e9","/hill.js?v=19d333c7","/app.js?v=c4a2bbc4","/app2.js?v=28e2d8cd"], left = files.length, ready = false;
+function run() {
+if (left || document.readyState === 'loading') return;
+ready = true;
+files.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
+}
+function bring(src, turn) {
+var stop = window.AbortController && new AbortController(), over = false;
+function end(ok) {
+if (over) return;
+over = true;
+clearTimeout(timer);
+if (ok || turn === 8) { left--; run(); } else { if (stop) stop.abort(); setTimeout(function () { bring(src, turn + 1); }, 300); }
+}
+var timer = setTimeout(end, 4000 * turn, false);
+fetch(src, stop ? { signal: stop.signal } : {}).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function () { end(true); }, function () { end(false); });
+}
+files.forEach(function (src) { bring(src, 1); });
+document.addEventListener('DOMContentLoaded', run);
+document.addEventListener('submit', function (e) { if (!ready) e.preventDefault(); }, true);
+})();</script>
 </head>
 <body>
-  <!-- the neon line of the prize: on every page, it keeps writing itself -->
-  <button type="button" id="prizeLine" data-go="prize"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14v3H3zM4.5 11v6.5h11V11M10 8v9.5M10 8C7 8 5.2 6.6 5.8 4.6 6.4 2.700 9.400 3.200 10 8c.6-4.800 3.600-5.300 4.200-3.400C14.800 6.600 13 8 10 8z"/></svg><span><b id="line1"></b><b id="line2" aria-hidden="true"></b><i aria-hidden="true"></i></span></button>
-  <p id="news" role="status"></p>
-  <div id="bg" aria-hidden="true"><i></i><i></i></div>
-  <p class="brand"><b>چالش سربالایی</b> <span>تا بالای تپه با همیم</span></p>
-  <svg class="trip" id="trip" viewBox="0 0 342 20" aria-hidden="true"><path pathLength="1" d="M338 16C230 16 170 4 4 4"/><path pathLength="1" d="M338 16C230 16 170 4 4 4"/><path pathLength="1" d="M338 16C230 16 170 4 4 4"/></svg>
-
-  <main>
-    <section class="step" id="name" data-bg="foot">
-      <header>
-        <h1 tabindex="-1">سلام!<br><b>اسمت چیه؟</b></h1>
-        <p class="live" id="countLine"></p>
-      </header>
-      <form class="low">
-        <label class="ask" for="first">اسم و فامیل ثبت‌شده توی نفیس رو وارد کنید</label>
-        <input id="first" placeholder="اسم و فامیل" autocomplete="name" enterkeyhint="go" maxlength="60">
-        <p class="exact">دقیقاً همون‌جوری که توی نفیس هست؛ وگرنه تأیید نمی‌شه.</p>
-        <p class="error" role="alert"></p>
-        <button class="go">بریم</button>
-        <div class="dock">
-          <button type="button" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
-          <button type="button" data-go="hill" data-board>نفرات برتر تا این‌جا<i class="days"></i></button>
-        </div>
-      </form>
-    </section>
-
-    <!-- the main page: before and after, two films, four keys -->
-    <section class="step" id="film" hidden>
-      <div class="ba" id="ba">
-        <img src="/before.webp" alt="قبل: یه نفر تنها کنار ماشین خاموش، پای تپه" draggable="false">
-        <img src="/after.webp" alt="بعد: همه با هم بالای تپه، کنار همون ماشین" class="after" draggable="false">
-        <span class="tag b">قبل</span><span class="tag a">بعد</span>
-        <i class="cut"></i>
-        <input type="range" id="baRange" min="0" max="100" value="0" aria-label="خط بین قبل و بعد">
-      </div>
-      <h1 tabindex="-1">خوش اومدی، <b class="me"></b></h1>
-      <div class="low">
-        <p>اول کلیپ ۱ رو ببین، بعد کلیپ ۲.</p>
-        <div class="films" id="films"></div>
-        <button type="button" class="go" data-go="ask">می‌خوام انجامش بدم</button>
-        <div class="keys">
-          <button type="button" data-go="hill" data-board><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20v-7h5v7M9.500 20V6h5v14M15 20v-9h5v9"/></svg><span><b>نفرات برتر تا این‌جا</b><small>ببین کی چندمه و چقدر زده</small></span></button>
-          <button type="button" data-go="wall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></svg><span><b>تجربه‌ی اعضا</b><small>ببین بقیه چی گفتن</small></span><i class="talkN"></i></button>
-          <button type="button" data-go="tell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM14 7l3 3"/></svg><span><b>نوشتن تجربه‌ی من</b><small>تو هم بگو چجوری انجامش دادی</small></span></button>
-          <button type="button" data-go="bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 11.500h6M9 15h3"/></svg><span><b>فاکتور احتمالی</b><small>ببین چقدر احتمال فروش داری</small></span></button>
-        </div>
-        <button type="button" class="link" data-go="push">هل دادن ماشین رو امتحان کن</button>
-      </div>
-    </section>
-
-    <section class="step" id="push" hidden>
-      <canvas id="road" aria-hidden="true"></canvas>
-      <p class="say" id="pushSay" aria-live="polite"></p>
-      <div class="low center">
-        <button type="button" class="hold" id="hold">هل بده</button>
-        <button type="button" class="go" data-go="ask" id="pushNext" hidden>حالا نوبت خودمه</button>
-      </div>
-    </section>
-
-    <section class="step" id="ask" data-bg="hands" hidden>
-      <h1 tabindex="-1" id="askTitle"></h1>
-      <div class="low">
-        <p class="goal"><b>۵٬۰۰۰</b> امتیاز، یعنی بج ۱</p>
-        <p>اول ماه که بزنیش، بقیه‌ی ماه سرازیریه.</p>
-        <p class="big">زدی؟</p>
-        <button type="button" class="go" id="yes">آره، زدم!</button>
-        <button type="button" class="second" data-go="stuck">هنوز نه</button>
-        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
-      </div>
-    </section>
-
-    <section class="step" id="stuck" data-bg="alone" hidden>
-      <h1 tabindex="-1">عیبی نداره.<br><b>کجا گیر کردی؟</b></h1>
-      <div class="low options" id="stuckList"></div>
-    </section>
-
-    <section class="step" id="help" data-bg="hands" hidden>
-      <h1 tabindex="-1" id="helpTitle"></h1>
-      <div class="low">
-        <p class="card" id="helpCount" hidden></p>
-        <div id="helpTips"></div>
-        <div class="card" id="helpSources" hidden></div>
-        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
-        <button type="button" class="second" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
-        <button type="button" class="go" data-go="wait">برم انجامش بدم</button>
-        <button type="button" class="link" data-go="stuck">یه گیر دیگه دارم</button>
-      </div>
-    </section>
-
-    <section class="step" id="wait" data-bg="foot" hidden>
-      <h1 tabindex="-1">برو <b class="me"></b>،<br>منتظرتم.</h1>
-      <div class="low">
-        <p>هر وقت زدی، همین صفحه رو باز کن؛ از همین‌جا ادامه می‌دیم.</p>
-        <p class="big">منتظر کسی نباش؛ تو شروع کن.</p>
-        <button type="button" class="go" data-go="ask">زدمش!</button>
-        <button type="button" class="second share">یکی رو با خودت بیار</button>
-        <p class="shared" role="status"></p>
-      </div>
-    </section>
-
-    <section class="step" id="photo" data-bg="hands" hidden>
-      <h1 tabindex="-1" id="photoTitle"><b>عکس از امتیازت</b> رو این‌جا بفرست تا تأیید بشی</h1>
-      <div class="low">
-        <div id="how">
-          <ol class="how">
-            <li>توی پنل خودت برو به «نمودار شماتیک».</li>
-            <li>از صفحه عکس بگیر و با همین فرم بفرست:</li>
-          </ol>
-          <div class="sample" role="img" aria-label="نمونه‌ی صفحه‌ی نمودار شماتیک که زیرش امتیاز شخصی ۵٬۰۰۰ است">
-            <div class="sampleTop"><i class="menu"></i><b>نمودار شماتیک</b></div>
-            <div class="sampleCard"><i></i><i></i></div>
-            <dl>
-              <div><dt>تعداد زیرمجموعه‌ها</dt><dd class="blank"></dd></div>
-              <div class="hot"><dt>امتیاز شخصی</dt><dd>۵٬۰۰۰</dd></div>
-              <div><dt>امتیاز تیم</dt><dd class="blank"></dd></div>
-              <div><dt>کل</dt><dd class="blank"></dd></div>
-            </dl>
-          </div>
-          <p class="small">این چهار تا عدد و <b>کد HPH</b> بالای صفحه باید توی عکس کامل معلوم باشن.</p>
-          <div class="exactBox"><p>اسمی که نوشتی:</p><b id="sureName"></b><p>این باید <b>دقیقاً</b> همون اسم ثبت‌شده‌ی نفیس باشه. کد HPH توی عکس هم باید مال خودت باشه.</p><button type="button" class="link" data-go="name">اسمم رو درست می‌کنم</button></div>
-        </div>
-        <div class="scan" id="scan" hidden><img id="preview" alt="عکسی که فرستادی"><i></i></div>
-        <p class="error" role="alert"></p>
-        <label class="pick" id="pickLabel"><input type="file" id="file" accept="image/*"><span>انتخاب عکس</span></label>
-        <p class="small" id="privacy">عکست فقط می‌ره دست هسته‌ی لیدرشیپ. روی سایت فقط اسمت و بجت دیده می‌شه.</p>
-      </div>
-    </section>
-
-    <section class="step" id="done" data-bg="top" hidden>
-      <h1 tabindex="-1" id="doneTitle"></h1>
-      <div class="low">
-        <div class="score"><p class="points" id="points" hidden></p><img id="doneBadge" width="112" height="112" alt="" hidden></div>
-        <div class="bar" id="bar" hidden><i></i></div>
-        <p class="big" id="doneBig"></p>
-        <p id="doneText"></p>
-        <div class="giftSlot"></div>
-        <form id="typeForm" hidden>
-          <input id="typed" inputmode="numeric" aria-label="امتیاز شخصی" placeholder="امتیاز شخصی، مثلاً ۵۰۰۰" maxlength="12" autocomplete="off">
-          <button class="go">بفرست</button>
-        </form>
-        <p class="error" role="alert"></p>
-        <button type="button" class="go" id="doneMain"></button>
-        <button type="button" class="second" id="doneSecond" hidden></button>
-        <div class="badgeSlot"></div>
-        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
-      </div>
-    </section>
-
-    <section class="step" id="from" data-bg="top" hidden>
-      <header>
-        <h1 tabindex="-1">امتیازت بیشتر <b>از کجا جور شد؟</b></h1>
-        <p>جوابت به بقیه نشون می‌ده از کجا شروع کنن.</p>
-      </header>
-      <div class="low">
-        <div class="options" id="fromList"></div>
-      </div>
-    </section>
-
-    <section class="step" id="passed" data-bg="top" hidden>
-      <h1 tabindex="-1" id="passedTitle"></h1>
-      <div class="low">
-        <div class="options" id="passedList"></div>
-        <form id="tipForm" hidden>
-          <p class="big" id="tipFor"></p>
-          <p>یکی همین الان همین‌جا گیر کرده. تو چطوری ازش گذشتی؟</p>
-          <textarea id="tip" rows="3" maxlength="120" aria-label="جمله‌ی تو" placeholder="من اول به خواهرم زنگ زدم…"></textarea>
-          <p class="error" role="alert"></p>
-          <button class="go">بفرست براش</button>
-        </form>
-        <button type="button" class="link" data-go="hill">بریم سراغ تپه</button>
-      </div>
-    </section>
-
-    <section class="step" id="wall" data-bg="foot" hidden>
-      <h1 tabindex="-1">تجربه‌ی <b>اعضا</b></h1>
-      <div class="low">
-        <p class="note" id="wallNote" role="status"></p>
-        <p id="wallEmpty" hidden>هنوز کسی چیزی ننوشته. اولیش رو تو بنویس.</p>
-        <ul id="talkList"></ul>
-        <form id="replyForm" hidden>
-          <input id="replyWho" autocomplete="name" maxlength="60" aria-label="اسم و فامیل ثبت‌شده توی نفیس" placeholder="اسم و فامیل ثبت‌شده توی نفیس">
-          <textarea id="replyText" rows="2" maxlength="120" aria-label="جواب تو" placeholder="جوابت رو این‌جا بنویس…"></textarea>
-          <p class="note" id="replyNote" role="status"></p>
-          <button>بفرست</button>
-        </form>
-        <button type="button" class="link" id="talkMore" hidden>همه‌ی تجربه‌ها رو ببینم</button>
-        <button type="button" class="go" data-go="tell">نوشتن تجربه‌ی من</button>
-      </div>
-    </section>
-
-    <section class="step" id="tell" data-bg="hands" hidden>
-      <h1 tabindex="-1">تجربه‌ت رو <b>این‌جا بنویس</b></h1>
-      <div class="low" id="talkMine">
-        <p>یکی با حرف تو راه می‌افته. همه می‌بیننش.</p>
-        <form id="talkForm">
-          <label id="talkWhoBox">اسم و فامیل ثبت‌شده توی نفیس رو وارد کنید
-            <input id="talkWho" autocomplete="name" maxlength="60">
-          </label>
-          <textarea id="talkText" rows="3" maxlength="120" aria-label="تجربه‌ی تو" placeholder="چجوری انجامش دادی؟ این‌جا بنویس…"></textarea>
-          <p id="talkAs"></p>
-          <p class="note" id="talkNote" role="status"></p>
-          <button>تجربه‌م رو بذار</button>
-        </form>
-        <p class="mini">یا با یه ضربه بگو:</p>
-        <div class="chips" id="chips"></div>
-        <p class="mini">یا یکی از این‌ها رو بزن و کاملش کن:</p>
-        <div class="starts" id="starts"></div>
-      </div>
-    </section>
-
-    <section class="step" id="bill" hidden>
-      <h1 tabindex="-1">فاکتور <b>احتمالی</b></h1>
-      <div class="low">
-        <p>با این صفحه می‌بینی چقدر احتمال فروش داری. اسم آدم‌های دور و برت رو می‌نویسی و می‌زنی هر کی چی مصرف می‌کنه؛ بقیه‌ش رو خودش حساب می‌کنه.</p>
-        <p class="ask">مثلاً این‌جوریه؛ روش بزن:</p>
-        <a class="look" href="/faktor/#start"><img src="/faktor-look.webp" width="680" height="1121" alt="نمونه‌ی فاکتور احتمالی: سه نفر، سه محصول، جمع قیمت‌ها و سود احتمالی فروش"></a>
-        <ol class="how">
-          <li>اسم‌ها رو بنویس.</li>
-          <li>بزن هر کی چی لازم داره.</li>
-          <li>ببین چقدر سود می‌کنی و به کدوم بج می‌رسی.</li>
-        </ol>
-        <p class="small">خریدی ثبت نمی‌شه. عددها حدسه، قول نیست.</p>
-        <a class="pick go" href="/faktor/#start">فاکتور خودم رو بساز</a>
-      </div>
-    </section>
-
-    <section class="hill" id="hill" hidden>
-      <canvas id="view" aria-hidden="true"></canvas>
-      <div class="inner">
-        <h1 tabindex="-1" id="hillTitle"></h1>
-        <p id="hillText"></p>
-        <p class="last" id="last8" hidden></p>
-        <button type="button" class="go" id="hillMain"></button>
-        <p class="shared" role="status"></p>
-        <button type="button" class="second" id="mine" data-go="card" hidden>عکس آماده برای گروه</button>
-        <button type="button" class="second" id="tipNext" data-go="from" hidden>به نفر بعدی کمک کن</button>
-
-        <p class="dawn" id="dawn"></p>
-        <div class="giftSlot"></div>
-
-        <div class="badgeSlot"></div>
-        <button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
-
-        <div class="block" id="board">
-          <h2>نفرات برتر <span class="days"></span></h2>
-          <p id="boardLeft"></p>
-          <p id="boardMe" hidden></p>
-          <button type="button" class="second" id="more" hidden>ارتقا دادم؛ رتبه‌م رو ببر بالا</button>
-          <p class="note" id="climbNote" role="status"></p>
-          <ol class="names" id="topNames"></ol>
-        </div>
-
-        <button type="button" class="second" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
-        <button type="button" class="second" data-go="tell">نوشتن تجربه‌ی من</button>
-        <button type="button" class="second" data-go="film">کلیپ‌ها و قبل و بعد</button>
-
-        <div class="block" id="sourcesBlock" hidden>
-          <h2>امتیازها از کجا جور شده؟</h2>
-          <div id="sources"></div>
-        </div>
-
-        <div class="block">
-          <h2>هر جا گیر کردی، این‌جا رو باز کن</h2>
-          <div id="tips"></div>
-        </div>
-
-        <p class="end">این لیست می‌رسه دست هسته‌ی لیدرشیپ.</p>
-        <button type="button" class="link" id="notMe" hidden></button>
-      </div>
-    </section>
-
-    <section class="step" id="card" data-bg="top" hidden>
-      <h1 tabindex="-1">به گروهت بگو <b>انجامش دادی</b></h1>
-      <div class="low">
-        <canvas id="cardView" width="1080" height="1080" role="img" aria-label="عکس آماده برای گروه: من انجام دادم، تو هم انجامش بده"></canvas>
-        <input type="file" id="own" accept="image/*" hidden>
-        <div class="looks" role="group" aria-label="عکس گروه چه شکلی باشه؟">
-          <button type="button" id="lookOwn" aria-pressed="false"><canvas width="240" height="240" aria-hidden="true"></canvas><span><b>با عکس خودم</b><small id="ownText">انتخاب عکس</small></span></button>
-          <button type="button" id="lookPlain" aria-pressed="true"><canvas width="240" height="240" aria-hidden="true"></canvas><span><b>بدون عکس</b><small>با لوگوی بج</small></span></button>
-        </div>
-        <label class="zoom" id="zoomBox" hidden>اندازه‌ی عکس <input type="range" id="zoom" min="100" max="300" value="100"></label>
-        <p class="small" id="ownNote">عکست فقط توی همین گوشی روی کارت می‌شینه و جایی فرستاده نمی‌شه.</p>
-        <p class="ask" id="capAsk">کپشن آماده؛ همین رو کنار عکس بذار:</p>
-        <textarea id="caption" rows="9" aria-labelledby="capAsk"></textarea>
-        <button type="button" class="second" id="capCopy">کپی کپشن</button>
-        <button type="button" class="go" id="cardSend">بفرست توی گروه</button>
-        <p class="shared" id="cardNote" role="status"></p>
-        <button type="button" class="second" id="cardSave">ذخیره توی عکس‌های گوشی</button>
-        <button type="button" class="link" id="cardNext">ادامه</button>
-      </div>
-    </section>
-
-    <dialog id="saveBox" aria-labelledby="holdText">
-      <p id="holdText"></p>
-      <img id="holdPic" alt="عکس آماده برای گروه">
-      <button type="button" class="second" id="holdClose">بستن</button>
-    </dialog>
-
-    <section class="step" id="prize" hidden>
-      <div class="neon">
-        <h1 tabindex="-1">همراه با <b>جایزه‌ی ویژه‌ی آموزشی</b></h1>
-        <p>برای حداقل بج ۱</p>
-      </div>
-      <div class="low">
-        <p class="big" id="prizeText"></p>
-        <ol class="how" id="prizeHow">
-          <li>بج ۱ رو بزن و عکس امتیازت رو همین‌جا بفرست.</li>
-          <li>تأیید که شد، کد خودت رو می‌گیری.</li>
-          <li id="prizeDay"></li>
-        </ol>
-        <div class="giftSlot"></div>
-        <button type="button" class="go" id="prizeGo">می‌خوام انجامش بدم</button>
-        <form id="prizeForm">
-          <label class="ask" for="prizeCode">کد جایزه داری؟ این‌جا بزن</label>
-          <input id="prizeCode" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="۱۲۳ ۴۵۶ ۷۸۹">
-          <p class="error" role="alert"></p>
-          <button class="second">باز کردن جایزه</button>
-        </form>
-        <p class="note" id="prizeAnswer" role="status"></p>
-        <a class="pick" id="prizeGet" download hidden>دانلود جلسه‌ی ویژه</a>
-      </div>
-    </section>
-
-    <!-- one block, moved to the page that is open: the six badges -->
-    <div class="block" id="badges" hidden>
-      <h2>شش بج، شش پله</h2>
-      <p id="badgesText"></p>
-      <ol id="ladder"></ol>
-    </div>
-
-    <!-- one block, moved to the page that is open: the member's own prize code -->
-    <div class="gift" id="gift" hidden>
-      <small>کد جایزه‌ی ویژه‌ی تو</small>
-      <b id="giftCode" dir="ltr"></b>
-      <p id="giftText"></p>
-      <button type="button" class="second" id="giftCopy">کپی کد</button>
-    </div>
-  </main>
-  <nav id="pager" aria-label="صفحه‌ی قبل و بعد" hidden><button type="button" id="prevPage">صفحه‌ی قبل</button><button type="button" id="nextPage">صفحه‌ی بعد</button></nav>
-  <noscript><p class="end">برای دیدن این صفحه، جاوااسکریپت مرورگرت رو روشن کن.</p></noscript>
-  <script src="/hill.js?v=19d333c7"></script>
-  <script src="/app.js?v=9107ac52"></script>
-  <script src="/app2.js?v=28e2d8cd"></script>
+<button type="button" id="prizeLine" data-go="prize"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h14v3H3zM4.5 11v6.5h11V11M10 8v9.5M10 8C7 8 5.2 6.6 5.8 4.6 6.4 2.700 9.400 3.200 10 8c.6-4.800 3.600-5.300 4.200-3.400C14.800 6.600 13 8 10 8z"/></svg><span><b id="line1"></b><b id="line2" aria-hidden="true"></b><i aria-hidden="true"></i></span></button>
+<p id="news" role="status"></p>
+<div id="bg" aria-hidden="true"><i></i><i></i></div>
+<p class="brand"><b>چالش سربالایی</b> <span>تا بالای تپه با همیم</span></p>
+<svg class="trip" id="trip" viewBox="0 0 342 20" aria-hidden="true"><path pathLength="1" d="M338 16C230 16 170 4 4 4"/><path pathLength="1" d="M338 16C230 16 170 4 4 4"/><path pathLength="1" d="M338 16C230 16 170 4 4 4"/></svg>
+<main>
+<section class="step" id="name" data-bg="foot">
+<header>
+<h1 tabindex="-1">سلام!<br><b>اسمت چیه؟</b></h1>
+<p class="live" id="countLine"></p>
+</header>
+<form class="low">
+<label class="ask" for="first">اسم و فامیل ثبت‌شده توی نفیس رو وارد کنید</label>
+<input id="first" placeholder="اسم و فامیل" autocomplete="name" enterkeyhint="go" maxlength="60">
+<p class="exact">دقیقاً همون‌جوری که توی نفیس هست؛ وگرنه تأیید نمی‌شه.</p>
+<p class="error" role="alert"></p>
+<button class="go">بریم</button>
+<div class="dock">
+<button type="button" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
+<button type="button" data-go="hill" data-board>نفرات برتر تا این‌جا<i class="days"></i></button>
+</div>
+</form>
+</section>
+<section class="step" id="film" hidden>
+<div class="ba" id="ba">
+<img src="/before.webp" alt="قبل: یه نفر تنها کنار ماشین خاموش، پای تپه" draggable="false">
+<img src="/after.webp" alt="بعد: همه با هم بالای تپه، کنار همون ماشین" class="after" draggable="false">
+<span class="tag b">قبل</span><span class="tag a">بعد</span>
+<i class="cut"></i>
+<input type="range" id="baRange" min="0" max="100" value="0" aria-label="خط بین قبل و بعد">
+</div>
+<h1 tabindex="-1">خوش اومدی، <b class="me"></b></h1>
+<div class="low">
+<p>اول کلیپ ۱ رو ببین، بعد کلیپ ۲.</p>
+<div class="films" id="films"></div>
+<button type="button" class="go" data-go="ask">می‌خوام انجامش بدم</button>
+<div class="keys">
+<button type="button" data-go="hill" data-board><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 20v-7h5v7M9.500 20V6h5v14M15 20v-9h5v9"/></svg><span><b>نفرات برتر تا این‌جا</b><small>ببین کی چندمه و چقدر زده</small></span></button>
+<button type="button" data-go="wall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/></svg><span><b>تجربه‌ی اعضا</b><small>ببین بقیه چی گفتن</small></span><i class="talkN"></i></button>
+<button type="button" data-go="tell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.500 4.500l3 3L9 18zM14 7l3 3"/></svg><span><b>نوشتن تجربه‌ی من</b><small>تو هم بگو چجوری انجامش دادی</small></span></button>
+<button type="button" data-go="bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 11.500h6M9 15h3"/></svg><span><b>فاکتور احتمالی</b><small>ببین چقدر احتمال فروش داری</small></span></button>
+</div>
+<button type="button" class="link" data-go="push">هل دادن ماشین رو امتحان کن</button>
+</div>
+</section>
+<section class="step" id="push" hidden>
+<canvas id="road" aria-hidden="true"></canvas>
+<p class="say" id="pushSay" aria-live="polite"></p>
+<div class="low center">
+<button type="button" class="hold" id="hold">هل بده</button>
+<button type="button" class="go" data-go="ask" id="pushNext" hidden>حالا نوبت خودمه</button>
+</div>
+</section>
+<section class="step" id="ask" data-bg="hands" hidden>
+<h1 tabindex="-1" id="askTitle"></h1>
+<div class="low">
+<p class="goal"><b>۵٬۰۰۰</b> امتیاز، یعنی بج ۱</p>
+<p>اول ماه که بزنیش، بقیه‌ی ماه سرازیریه.</p>
+<p class="big">زدی؟</p>
+<button type="button" class="go" id="yes">آره، زدم!</button>
+<button type="button" class="second" data-go="stuck">هنوز نه</button>
+<button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+</div>
+</section>
+<section class="step" id="stuck" data-bg="alone" hidden>
+<h1 tabindex="-1">عیبی نداره.<br><b>کجا گیر کردی؟</b></h1>
+<div class="low options" id="stuckList"></div>
+</section>
+<section class="step" id="help" data-bg="hands" hidden>
+<h1 tabindex="-1" id="helpTitle"></h1>
+<div class="low">
+<p class="card" id="helpCount" hidden></p>
+<div id="helpTips"></div>
+<div class="card" id="helpSources" hidden></div>
+<button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+<button type="button" class="second" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
+<button type="button" class="go" data-go="wait">برم انجامش بدم</button>
+<button type="button" class="link" data-go="stuck">یه گیر دیگه دارم</button>
+</div>
+</section>
+<section class="step" id="wait" data-bg="foot" hidden>
+<h1 tabindex="-1">برو <b class="me"></b>،<br>منتظرتم.</h1>
+<div class="low">
+<p>هر وقت زدی، همین صفحه رو باز کن؛ از همین‌جا ادامه می‌دیم.</p>
+<p class="big">منتظر کسی نباش؛ تو شروع کن.</p>
+<button type="button" class="go" data-go="ask">زدمش!</button>
+<button type="button" class="second share">یکی رو با خودت بیار</button>
+<p class="shared" role="status"></p>
+</div>
+</section>
+<section class="step" id="photo" data-bg="hands" hidden>
+<h1 tabindex="-1" id="photoTitle"><b>عکس از امتیازت</b> رو این‌جا بفرست تا تأیید بشی</h1>
+<div class="low">
+<div id="how">
+<ol class="how">
+<li>توی پنل خودت برو به «نمودار شماتیک».</li>
+<li>از صفحه عکس بگیر و با همین فرم بفرست:</li>
+</ol>
+<div class="sample" role="img" aria-label="نمونه‌ی صفحه‌ی نمودار شماتیک که زیرش امتیاز شخصی ۵٬۰۰۰ است">
+<div class="sampleTop"><i class="menu"></i><b>نمودار شماتیک</b></div>
+<div class="sampleCard"><i></i><i></i></div>
+<dl>
+<div><dt>تعداد زیرمجموعه‌ها</dt><dd class="blank"></dd></div>
+<div class="hot"><dt>امتیاز شخصی</dt><dd>۵٬۰۰۰</dd></div>
+<div><dt>امتیاز تیم</dt><dd class="blank"></dd></div>
+<div><dt>کل</dt><dd class="blank"></dd></div>
+</dl>
+</div>
+<p class="small">این چهار تا عدد و <b>کد HPH</b> بالای صفحه باید توی عکس کامل معلوم باشن.</p>
+<div class="exactBox"><p>اسمی که نوشتی:</p><b id="sureName"></b><p>این باید <b>دقیقاً</b> همون اسم ثبت‌شده‌ی نفیس باشه. کد HPH توی عکس هم باید مال خودت باشه.</p><button type="button" class="link" data-go="name">اسمم رو درست می‌کنم</button></div>
+</div>
+<div class="scan" id="scan" hidden><img id="preview" alt="عکسی که فرستادی"><i></i></div>
+<p class="error" role="alert"></p>
+<label class="pick" id="pickLabel"><input type="file" id="file" accept="image/*"><span>انتخاب عکس</span></label>
+<p class="small" id="privacy">عکست فقط می‌ره دست هسته‌ی لیدرشیپ. روی سایت فقط اسمت و بجت دیده می‌شه.</p>
+</div>
+</section>
+<section class="step" id="done" data-bg="top" hidden>
+<h1 tabindex="-1" id="doneTitle"></h1>
+<div class="low">
+<div class="score"><p class="points" id="points" hidden></p><img id="doneBadge" width="112" height="112" alt="" hidden></div>
+<div class="bar" id="bar" hidden><i></i></div>
+<p class="big" id="doneBig"></p>
+<p id="doneText"></p>
+<div class="giftSlot"></div>
+<form id="typeForm" hidden>
+<input id="typed" inputmode="numeric" aria-label="امتیاز شخصی" placeholder="امتیاز شخصی، مثلاً ۵۰۰۰" maxlength="12" autocomplete="off">
+<button class="go">بفرست</button>
+</form>
+<p class="error" role="alert"></p>
+<button type="button" class="go" id="doneMain"></button>
+<button type="button" class="second" id="doneSecond" hidden></button>
+<div class="badgeSlot"></div>
+<button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+</div>
+</section>
+<section class="step" id="from" data-bg="top" hidden>
+<header>
+<h1 tabindex="-1">امتیازت بیشتر <b>از کجا جور شد؟</b></h1>
+<p>جوابت به بقیه نشون می‌ده از کجا شروع کنن.</p>
+</header>
+<div class="low">
+<div class="options" id="fromList"></div>
+</div>
+</section>
+<section class="step" id="passed" data-bg="top" hidden>
+<h1 tabindex="-1" id="passedTitle"></h1>
+<div class="low">
+<div class="options" id="passedList"></div>
+<form id="tipForm" hidden>
+<p class="big" id="tipFor"></p>
+<p>یکی همین الان همین‌جا گیر کرده. تو چطوری ازش گذشتی؟</p>
+<textarea id="tip" rows="3" maxlength="120" aria-label="جمله‌ی تو" placeholder="من اول به خواهرم زنگ زدم…"></textarea>
+<p class="error" role="alert"></p>
+<button class="go">بفرست براش</button>
+</form>
+<button type="button" class="link" data-go="hill">بریم سراغ تپه</button>
+</div>
+</section>
+<section class="step" id="wall" data-bg="foot" hidden>
+<h1 tabindex="-1">تجربه‌ی <b>اعضا</b></h1>
+<div class="low">
+<p class="note" id="wallNote" role="status"></p>
+<p id="wallEmpty" hidden>هنوز کسی چیزی ننوشته. اولیش رو تو بنویس.</p>
+<ul id="talkList"></ul>
+<form id="replyForm" hidden>
+<input id="replyWho" autocomplete="name" maxlength="60" aria-label="اسم و فامیل ثبت‌شده توی نفیس" placeholder="اسم و فامیل ثبت‌شده توی نفیس">
+<textarea id="replyText" rows="2" maxlength="120" aria-label="جواب تو" placeholder="جوابت رو این‌جا بنویس…"></textarea>
+<p class="note" id="replyNote" role="status"></p>
+<button>بفرست</button>
+</form>
+<button type="button" class="link" id="talkMore" hidden>همه‌ی تجربه‌ها رو ببینم</button>
+<button type="button" class="go" data-go="tell">نوشتن تجربه‌ی من</button>
+</div>
+</section>
+<section class="step" id="tell" data-bg="hands" hidden>
+<h1 tabindex="-1">تجربه‌ت رو <b>این‌جا بنویس</b></h1>
+<div class="low" id="talkMine">
+<p>یکی با حرف تو راه می‌افته. همه می‌بیننش.</p>
+<form id="talkForm">
+<label id="talkWhoBox">اسم و فامیل ثبت‌شده توی نفیس رو وارد کنید
+<input id="talkWho" autocomplete="name" maxlength="60">
+</label>
+<textarea id="talkText" rows="3" maxlength="120" aria-label="تجربه‌ی تو" placeholder="چجوری انجامش دادی؟ این‌جا بنویس…"></textarea>
+<p id="talkAs"></p>
+<p class="note" id="talkNote" role="status"></p>
+<button>تجربه‌م رو بذار</button>
+</form>
+<p class="mini">یا با یه ضربه بگو:</p>
+<div class="chips" id="chips"></div>
+<p class="mini">یا یکی از این‌ها رو بزن و کاملش کن:</p>
+<div class="starts" id="starts"></div>
+</div>
+</section>
+<section class="step" id="bill" hidden>
+<h1 tabindex="-1">فاکتور <b>احتمالی</b></h1>
+<div class="low">
+<p>با این صفحه می‌بینی چقدر احتمال فروش داری. اسم آدم‌های دور و برت رو می‌نویسی و می‌زنی هر کی چی مصرف می‌کنه؛ بقیه‌ش رو خودش حساب می‌کنه.</p>
+<p class="ask">مثلاً این‌جوریه؛ روش بزن:</p>
+<a class="look" href="/faktor/#start"><img src="/faktor-look.webp" width="680" height="1121" alt="نمونه‌ی فاکتور احتمالی: سه نفر، سه محصول، جمع قیمت‌ها و سود احتمالی فروش"></a>
+<ol class="how">
+<li>اسم‌ها رو بنویس.</li>
+<li>بزن هر کی چی لازم داره.</li>
+<li>ببین چقدر سود می‌کنی و به کدوم بج می‌رسی.</li>
+</ol>
+<p class="small">خریدی ثبت نمی‌شه. عددها حدسه، قول نیست.</p>
+<a class="pick go" href="/faktor/#start">فاکتور خودم رو بساز</a>
+</div>
+</section>
+<section class="hill" id="hill" hidden>
+<canvas id="view" aria-hidden="true"></canvas>
+<div class="inner">
+<h1 tabindex="-1" id="hillTitle"></h1>
+<p id="hillText"></p>
+<p class="last" id="last8" hidden></p>
+<button type="button" class="go" id="hillMain"></button>
+<p class="shared" role="status"></p>
+<button type="button" class="second" id="mine" data-go="card" hidden>عکس آماده برای گروه</button>
+<button type="button" class="second" id="tipNext" data-go="from" hidden>به نفر بعدی کمک کن</button>
+<p class="dawn" id="dawn"></p>
+<div class="giftSlot"></div>
+<div class="badgeSlot"></div>
+<button type="button" class="bill" data-go="bill"><b>فاکتور احتمالی</b><span>حتی می‌تونی این‌جا فاکتور احتمالیت رو هم چک کنی و ببینی چقدر سود می‌کنی.</span></button>
+<div class="block" id="board">
+<h2>نفرات برتر <span class="days"></span></h2>
+<p id="boardLeft"></p>
+<p id="boardMe" hidden></p>
+<button type="button" class="second" id="more" hidden>ارتقا دادم؛ رتبه‌م رو ببر بالا</button>
+<p class="note" id="climbNote" role="status"></p>
+<ol class="names" id="topNames"></ol>
+</div>
+<button type="button" class="second" data-go="wall">تجربه‌ی اعضا<i class="talkN"></i></button>
+<button type="button" class="second" data-go="tell">نوشتن تجربه‌ی من</button>
+<button type="button" class="second" data-go="film">کلیپ‌ها و قبل و بعد</button>
+<div class="block" id="sourcesBlock" hidden>
+<h2>امتیازها از کجا جور شده؟</h2>
+<div id="sources"></div>
+</div>
+<div class="block">
+<h2>هر جا گیر کردی، این‌جا رو باز کن</h2>
+<div id="tips"></div>
+</div>
+<p class="end">این لیست می‌رسه دست هسته‌ی لیدرشیپ.</p>
+<button type="button" class="link" id="notMe" hidden></button>
+</div>
+</section>
+<section class="step" id="card" data-bg="top" hidden>
+<h1 tabindex="-1">به گروهت بگو <b>انجامش دادی</b></h1>
+<div class="low">
+<canvas id="cardView" width="1080" height="1080" role="img" aria-label="عکس آماده برای گروه: من انجام دادم، تو هم انجامش بده"></canvas>
+<input type="file" id="own" accept="image/*" hidden>
+<div class="looks" role="group" aria-label="عکس گروه چه شکلی باشه؟">
+<button type="button" id="lookOwn" aria-pressed="false"><canvas width="240" height="240" aria-hidden="true"></canvas><span><b>با عکس خودم</b><small id="ownText">انتخاب عکس</small></span></button>
+<button type="button" id="lookPlain" aria-pressed="true"><canvas width="240" height="240" aria-hidden="true"></canvas><span><b>بدون عکس</b><small>با لوگوی بج</small></span></button>
+</div>
+<label class="zoom" id="zoomBox" hidden>اندازه‌ی عکس <input type="range" id="zoom" min="100" max="300" value="100"></label>
+<p class="small" id="ownNote">عکست فقط توی همین گوشی روی کارت می‌شینه و جایی فرستاده نمی‌شه.</p>
+<p class="ask" id="capAsk">کپشن آماده؛ همین رو کنار عکس بذار:</p>
+<textarea id="caption" rows="9" aria-labelledby="capAsk"></textarea>
+<button type="button" class="second" id="capCopy">کپی کپشن</button>
+<button type="button" class="go" id="cardSend">بفرست توی گروه</button>
+<p class="shared" id="cardNote" role="status"></p>
+<button type="button" class="second" id="cardSave">ذخیره توی عکس‌های گوشی</button>
+<button type="button" class="link" id="cardNext">ادامه</button>
+</div>
+</section>
+<dialog id="saveBox" aria-labelledby="holdText">
+<p id="holdText"></p>
+<img id="holdPic" alt="عکس آماده برای گروه">
+<button type="button" class="second" id="holdClose">بستن</button>
+</dialog>
+<section class="step" id="prize" hidden>
+<div class="neon">
+<h1 tabindex="-1">همراه با <b>جایزه‌ی ویژه‌ی آموزشی</b></h1>
+<p>برای حداقل بج ۱</p>
+</div>
+<div class="low">
+<p class="big" id="prizeText"></p>
+<ol class="how" id="prizeHow">
+<li>بج ۱ رو بزن و عکس امتیازت رو همین‌جا بفرست.</li>
+<li>تأیید که شد، کد خودت رو می‌گیری.</li>
+<li id="prizeDay"></li>
+</ol>
+<div class="giftSlot"></div>
+<button type="button" class="go" id="prizeGo">می‌خوام انجامش بدم</button>
+<form id="prizeForm">
+<label class="ask" for="prizeCode">کد جایزه داری؟ این‌جا بزن</label>
+<input id="prizeCode" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="۱۲۳ ۴۵۶ ۷۸۹">
+<p class="error" role="alert"></p>
+<button class="second">باز کردن جایزه</button>
+</form>
+<p class="note" id="prizeAnswer" role="status"></p>
+<a class="pick" id="prizeGet" download hidden>دانلود جلسه‌ی ویژه</a>
+</div>
+</section>
+<div class="block" id="badges" hidden>
+<h2>شش بج، شش پله</h2>
+<p id="badgesText"></p>
+<ol id="ladder"></ol>
+</div>
+<div class="gift" id="gift" hidden>
+<small>کد جایزه‌ی ویژه‌ی تو</small>
+<b id="giftCode" dir="ltr"></b>
+<p id="giftText"></p>
+<button type="button" class="second" id="giftCopy">کپی کد</button>
+</div>
+</main>
+<nav id="pager" aria-label="صفحه‌ی قبل و بعد" hidden><button type="button" id="prevPage">صفحه‌ی قبل</button><button type="button" id="nextPage">صفحه‌ی بعد</button></nav>
+<noscript><p class="end">برای دیدن این صفحه، جاوااسکریپت مرورگرت رو روشن کن.</p></noscript>
 </body>
 </html>
