@@ -126,14 +126,49 @@
 }
 
 .rounds {
+  border: 1px solid var(--line);
+  background: rgba(180, 227, 206, .1);
+  border-radius: 18px;
   align-items: center;
   gap: 14px;
-  margin-top: 18px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
   display: flex;
 }
 
 .nogap .rounds > :not([hidden]) ~ :not([hidden]) {
   margin-inline-start: 14px;
+}
+
+.rounds p {
+  flex: 1;
+}
+
+.five {
+  margin-top: 8px;
+  display: flex;
+}
+
+.five i {
+  background: rgba(205, 224, 226, .24);
+  border-radius: 4px;
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+}
+
+.five i + i {
+  margin-right: 5px;
+}
+
+.five i:after {
+  content: "";
+  background: var(--mint);
+  height: 100%;
+  transform: scaleX(var(--full, 0));
+  transform-origin: 100%;
+  transition: transform .6s var(--out);
+  display: block;
 }
 
 .rounds p {
@@ -143,6 +178,11 @@
 
 .rounds p b, .rounds p small {
   display: block;
+}
+
+.rounds p b {
+  text-wrap: balance;
+  font-size: 15.5px;
 }
 
 .rounds p small {
