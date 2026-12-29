@@ -6,14 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#101f27">
   <meta name="robots" content="noindex">
-  <title>قسمت ۱ با دل بچه‌ها چه کرد؟</title>
+  <title>این دوره با دل بچه‌ها چه کرده؟</title>
   <link rel="icon" href="/doreh/icon-192.png">
-  <link rel="stylesheet" href="/doreh/doreh.css?v=3eb02f11">
+  <link rel="stylesheet" href="/doreh/doreh.css?v=622190be">
   <script src="/compat.js?v=1f19a2c9"></script>
 </head>
 <body>
   <main id="nazar">
-    <h1>قسمت ۱ با دل بچه‌ها <b>چه کرد؟</b></h1>
+    <h1>تا الان این دوره با دل بچه‌ها <b>چه کرده؟</b></h1>
     <p class="tip">این دوره درباره‌ی نگاه ما به فراوانیه و از آیه‌های قرآن هم کمک گرفته. با هر باوری، ببین کدوم حرفش به کارت میاد.</p>
     <p class="note" id="note" role="status"></p>
     <button type="button" class="second" id="again" hidden>دوباره</button>
@@ -24,10 +24,11 @@
       <button type="button" class="link" id="saw">دیدمش، می‌خوام جواب بدم</button>
     </div>
     <button type="button" class="second" id="toWords" hidden>برو به کامنت‌ها<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
+    <h2 id="about" hidden>درباره‌ی قسمت ۱</h2>
     <div id="list"></div>
 
     <form id="say" hidden>
-      <label for="text">با حرف خودت بگو (اگه دوست داری)</label>
+      <label for="text">با حرف خودت بگو این دوره با دلت چه کرده</label>
       <textarea id="text" rows="3" maxlength="120" placeholder="یه جمله از دلت…"></textarea>
       <p class="tip">با اسم خودت همین‌جا میاد.</p>
       <p class="error" role="alert"></p>
@@ -35,11 +36,18 @@
     </form>
     <section id="wordsBox" hidden>
       <h2 tabindex="-1">کامنت‌های بچه‌ها</h2>
+      <div class="sorts" id="sorts" role="group" aria-label="ترتیب کامنت‌ها"></div>
       <ul id="words"></ul>
+      <form id="reply" hidden>
+        <input id="replyWho" autocomplete="name" maxlength="60" aria-label="اسم و فامیل تو" placeholder="اسم و فامیل ثبت‌شده توی نفیس">
+        <textarea id="replyText" rows="2" maxlength="120" aria-label="جواب تو" placeholder="جوابت رو این‌جا بنویس…"></textarea>
+        <p class="error" role="alert"></p>
+        <button class="go">بفرست</button>
+      </form>
     </section>
-    <a class="second" id="toCourse" href="/doreh/" hidden>کد داری؟ وارد دوره شو و جواب بده</a>
+    <a class="second" id="toCourse" href="/doreh/" hidden></a>
     <a class="link" href="/">برگشت به چالش</a>
   </main>
-  <script src="/doreh/nazar/nazar.js?v=cc37d6a3"></script>
+  <script src="/doreh/nazar/nazar.js?v=06aab5b6"></script>
 </body>
 </html>
