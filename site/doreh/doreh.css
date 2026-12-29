@@ -1359,6 +1359,32 @@ a.link {
   margin-top: 10px;
 }
 
+.tabs {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 20px;
+  padding: 4px;
+  display: flex;
+}
+
+.tabs a {
+  min-height: 46px;
+  color: inherit;
+  border-radius: 10px;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+}
+
+.tabs [aria-current] {
+  color: var(--ink);
+  background: var(--mint);
+}
+
 .sorts {
   margin-top: 12px;
   display: flex;

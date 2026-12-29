@@ -8,18 +8,19 @@
   <meta name="robots" content="noindex">
   <title>این دوره با دل بچه‌ها چه کرده؟</title>
   <link rel="icon" href="/doreh/icon-192.png">
-  <link rel="stylesheet" href="/doreh/doreh.css?v=622190be">
+  <link rel="stylesheet" href="/doreh/doreh.css?v=434f6c5a">
   <script src="/compat.js?v=1f19a2c9"></script>
 </head>
 <body>
   <main id="nazar">
-    <h1>تا الان این دوره با دل بچه‌ها <b>چه کرده؟</b></h1>
-    <p class="tip">این دوره درباره‌ی نگاه ما به فراوانیه و از آیه‌های قرآن هم کمک گرفته. با هر باوری، ببین کدوم حرفش به کارت میاد.</p>
+    <nav class="tabs" aria-label="بخش‌ها"><a id="tabHeart" href="/doreh/nazar/">با دل بچه‌ها</a><a id="tabResult" href="/doreh/nazar/?n">نتیجه‌ها</a></nav>
+    <h1 id="title">تا الان این دوره با دل بچه‌ها <b>چه کرده؟</b></h1>
+    <p class="tip" id="intro">این دوره درباره‌ی نگاه ما به فراوانیه و از آیه‌های قرآن هم کمک گرفته. با هر باوری، ببین کدوم حرفش به کارت میاد.</p>
     <p class="note" id="note" role="status"></p>
     <button type="button" class="second" id="again" hidden>دوباره</button>
 
     <div id="first" hidden>
-      <p>اول قسمت ۱ رو ببین، بعد بگو با دلت چه کرد.</p>
+      <p id="firstText">اول قسمت ۱ رو ببین، بعد بگو با دلت چه کرد.</p>
       <a class="go" href="/doreh/">دیدن قسمت ۱</a>
       <button type="button" class="link" id="saw">دیدمش، می‌خوام جواب بدم</button>
     </div>
@@ -28,14 +29,14 @@
     <div id="list"></div>
 
     <form id="say" hidden>
-      <label for="text">با حرف خودت بگو این دوره با دلت چه کرده</label>
+      <label for="text" id="sayLabel">با حرف خودت بگو این دوره با دلت چه کرده</label>
       <textarea id="text" rows="3" maxlength="120" placeholder="یه جمله از دلت…"></textarea>
       <p class="tip">با اسم خودت همین‌جا میاد.</p>
       <p class="error" role="alert"></p>
       <button class="go">بفرست</button>
     </form>
     <section id="wordsBox" hidden>
-      <h2 tabindex="-1">کامنت‌های بچه‌ها</h2>
+      <h2 id="wordsTitle" tabindex="-1">کامنت‌های بچه‌ها</h2>
       <div class="sorts" id="sorts" role="group" aria-label="ترتیب کامنت‌ها"></div>
       <ul id="words"></ul>
       <form id="reply" hidden>
@@ -48,6 +49,6 @@
     <a class="second" id="toCourse" href="/doreh/" hidden></a>
     <a class="link" href="/">برگشت به چالش</a>
   </main>
-  <script src="/doreh/nazar/nazar.js?v=06aab5b6"></script>
+  <script src="/doreh/nazar/nazar.js?v=3c2e957a"></script>
 </body>
 </html>
