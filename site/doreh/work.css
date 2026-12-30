@@ -657,6 +657,14 @@ input#query, input.find {
   background-image: url("/doreh/work-2.jpg");
 }
 
+.focusArt.n3 {
+  background: linear-gradient(rgba(0, 0, 0, 0) 18%, rgba(9, 23, 39, .21) 38%, rgba(9, 23, 39, .97) 95%), url("/doreh/work-3.webp") center / cover;
+}
+
+.nowebp .focusArt.n3 {
+  background-image: url("/doreh/work-3.jpg");
+}
+
 .focusArt button {
   min-height: 44px;
 }
@@ -781,6 +789,22 @@ input#query, input.find {
 
 #widget {
   padding-bottom: 12px;
+}
+
+#widget .timer {
+  border: 1px solid var(--edge);
+  min-height: 46px;
+  color: var(--mint);
+  border-radius: 23px;
+  margin-top: 8px;
+  padding: 6px 18px;
+}
+
+#widget output {
+  color: var(--mint);
+  margin-top: 8px;
+  font-size: 22px;
+  display: block;
 }
 
 #widget fieldset {
