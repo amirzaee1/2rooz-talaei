@@ -673,6 +673,14 @@ input#query, input.find {
   background-image: url("/doreh/work-4.jpg");
 }
 
+.focusArt.n5 {
+  background: linear-gradient(rgba(0, 0, 0, 0) 18%, rgba(9, 23, 39, .21) 38%, rgba(9, 23, 39, .97) 95%), url("/doreh/work-5.webp") center / cover;
+}
+
+.nowebp .focusArt.n5 {
+  background-image: url("/doreh/work-5.jpg");
+}
+
 .focusArt button {
   min-height: 44px;
 }
